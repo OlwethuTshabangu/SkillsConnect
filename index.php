@@ -1,4 +1,8 @@
-<?php include 'config.php'; ?>
+<?php
+session_start();
+include 'config.php';
+include 'lang.php';
+?>
 
 <!DOCTYPE html>
 <html lang="en">
@@ -7,6 +11,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SkillsConnect</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" 
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
 
@@ -14,41 +20,54 @@
 <nav class="navbar">
     <span class="logo">SkillsConnect</span>
     <div class="nav-links">
-        <a href="index.php">Home</a>
-        <a href="services.php">Services</a>
-        <a href="login.php">Login</a>
-        <a href="register.php">Register</a>
+        <a href="index.php"><?php echo $lang['home']; ?></a>
+        <a href="services.php"><?php echo $lang['services']; ?></a>
+        <?php if (isset($_SESSION['user_id'])): ?>
+            <a href="dashboard.php"><?php echo $lang['dashboard']; ?></a>
+            <a href="profile.php"><?php echo $lang['profile']; ?></a>
+            <a href="logout.php"><?php echo $lang['logout']; ?></a>
+        <?php else: ?>
+            <a href="login.php"><?php echo $lang['login']; ?></a>
+            <a href="register.php"><?php echo $lang['register']; ?></a>
+        <?php endif; ?>
     </div>
     <div class="nav-right">
-        <span class="search-icon">🔍</span>
-        <a href="register.php" class="btn-green">Start Selling</a>
+        <span class="search-icon">&#128269;</span>
+        <?php include 'language_switcher.php'; ?>
+        <a href="add_service.php" class="btn-green">
+            <?php echo $lang['start_selling']; ?>
+        </a>
     </div>
 </nav>
 
 <!-- HERO SECTION -->
 <section class="hero">
     <div class="hero-text">
-        <h1>Exchange <br><strong>Skills Easily</strong></h1>
-        <p>Find, book, and offer services within your community.</p>
+        <h1><?php echo $lang['hero_title']; ?> <br>
+            <strong><?php echo $lang['hero_strong']; ?></strong>
+        </h1>
+        <p><?php echo $lang['hero_sub']; ?></p>
 
-        <!-- SEARCH BAR -->
         <div class="search-bar">
-            <input type="text" id="searchInput" placeholder="What are you looking for?">
-            <a href="services.php" class="btn-green">Find Talent</a>
+            <input type="text" id="searchInput" 
+                   placeholder="<?php echo $lang['search_placeholder']; ?>">
+            <a href="services.php" class="btn-green">
+                <?php echo $lang['find_talent']; ?>
+            </a>
         </div>
 
-        <!-- CATEGORY TAGS -->
         <div class="tags">
-            <a href="services.php" class="tag">Tutoring</a>
-            <a href="services.php" class="tag">Cleaning</a>
-            <a href="services.php" class="tag">Gardening</a>
-            <a href="services.php" class="tag">Sewing</a>
-            <a href="services.php" class="tag">Coding</a>
+            <a href="services.php" class="tag"><?php echo $lang['tutoring']; ?></a>
+            <a href="services.php" class="tag"><?php echo $lang['cleaning']; ?></a>
+            <a href="services.php" class="tag"><?php echo $lang['gardening']; ?></a>
+            <a href="services.php" class="tag"><?php echo $lang['sewing']; ?></a>
+            <a href="services.php" class="tag"><?php echo $lang['coding']; ?></a>
         </div>
     </div>
 
     <div class="hero-image">
-        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=500" alt="Skills Exchange">
+        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=500" 
+             alt="Skills Exchange">
     </div>
 </section>
 
@@ -56,8 +75,8 @@
 <section class="categories-section">
     <div class="section-header">
         <div>
-            <h2>Explore Categories</h2>
-            <p class="muted">Browse services by categories</p>
+            <h2><?php echo $lang['explore_categories']; ?></h2>
+            <p class="muted"><?php echo $lang['browse_services']; ?></p>
         </div>
         <a href="services.php" class="view-all">View All Categories →</a>
     </div>
@@ -158,18 +177,24 @@
 <!-- CTA BANNER -->
 <section class="cta-section">
     <div class="cta-banner">
-        <h2>Ready to start Exchanging skills?</h2>
-        <p>Join the platform to offer your services or find trusted providers in your community.</p>
+        <h2><?php echo $lang['cta_title']; ?></h2>
+        <p><?php echo $lang['cta_sub']; ?></p>
         <div class="cta-buttons">
-            <a href="register.php" class="btn-white">Get Started</a>
-            <a href="services.php" class="btn-outline-white">Browse Services</a>
+            <a href="register.php" class="btn-white">
+                <?php echo $lang['get_started']; ?>
+            </a>
+            <a href="services.php" class="btn-outline-white">
+                <?php echo $lang['browse_services']; ?>
+            </a>
         </div>
     </div>
 </section>
 
 <!-- FOOTER -->
 <footer class="footer">
-    <p>&copy; <?php echo date('Y'); ?> SkillsConnect All Rights Reserved</p>
+    <p>&copy; <?php echo date('Y'); ?> 
+       <?php echo $lang['footer_text']; ?>
+    </p>
 </footer>
 
 <script src="script.js"></script>

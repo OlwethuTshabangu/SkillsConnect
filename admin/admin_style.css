@@ -1,0 +1,610 @@
+/* =============================================
+   ADMIN STYLES
+   ============================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #FFF8EF;
+    color: #333;
+    font-size: 15px;
+}
+
+/* =============================================
+   ADMIN LAYOUT
+   ============================================= */
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* =============================================
+   SIDEBAR
+   ============================================= */
+.admin-sidebar {
+    width: 200px;
+    min-width: 180px;
+    background-color: #FFF8EF;
+    border-right: 1px solid #e8dfc0;
+    padding: 24px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.admin-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 28px;
+    padding: 10px;
+    background-color: #526441;
+    border-radius: 10px;
+}
+
+.admin-logo-icon {
+    width: 32px;
+    height: 32px;
+    background-color: #fff;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    color: #526441;
+    font-weight: bold;
+}
+
+.admin-logo-text h4 {
+    font-size: 0.82rem;
+    font-weight: bold;
+    color: #fff;
+    line-height: 1.2;
+}
+
+.admin-logo-text p {
+    font-size: 0.65rem;
+    color: #d4e6cc;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.admin-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 1;
+}
+
+.admin-link {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #555;
+    font-size: 0.88rem;
+    transition: background 0.15s;
+}
+
+.admin-link:hover {
+    background-color: #F0E2B9;
+    color: #526441;
+}
+
+.admin-link.active {
+    background-color: #F0E2B9;
+    color: #526441;
+    font-weight: bold;
+}
+
+.admin-link.logout {
+    color: #c0392b;
+    margin-top: auto;
+    margin-bottom: 16px;
+}
+
+.admin-link.logout:hover {
+    background-color: #fdecea;
+}
+
+.admin-icon { font-size: 1rem; width: 20px; text-align: center; }
+
+/* =============================================
+   MAIN CONTENT
+   ============================================= */
+.admin-main {
+    flex: 1;
+    margin-left: 200px;
+    display: flex;
+    flex-direction: column;
+}
+
+/* TOP NAVBAR */
+.admin-topbar {
+    background-color: #fff;
+    border-bottom: 1px solid #e8dfc0;
+    padding: 12px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+}
+
+.admin-topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.admin-topbar-title {
+    font-size: 1rem;
+    font-weight: bold;
+    color: #526441;
+}
+
+.admin-search {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #FFF8EF;
+    border: 1px solid #e8dfc0;
+    border-radius: 20px;
+    padding: 7px 16px;
+    width: 260px;
+}
+
+.admin-search input {
+    border: none;
+    background: transparent;
+    outline: none;
+    font-size: 0.85rem;
+    width: 100%;
+    color: #333;
+}
+
+.admin-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.admin-topbar-icon {
+    font-size: 1.1rem;
+    cursor: pointer;
+    color: #526441;
+}
+
+.admin-user-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    color: #526441;
+    font-weight: bold;
+}
+
+.admin-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: #526441;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* CONTENT AREA */
+.admin-content {
+    padding: 32px 30px;
+    flex: 1;
+}
+
+.admin-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.admin-page-header h1 {
+    font-size: 1.8rem;
+    color: #1a1a1a;
+    margin-bottom: 6px;
+}
+
+.admin-page-header p {
+    color: #888;
+    font-size: 0.88rem;
+    max-width: 500px;
+}
+
+/* =============================================
+   STAT CARDS
+   ============================================= */
+.admin-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+    margin-bottom: 28px;
+}
+
+.admin-stat-card {
+    background-color: #FFF3D3;
+    border: 1px solid #e8dfc0;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.admin-stat-card.green {
+    background-color: #526441;
+    color: #fff;
+    border-color: #526441;
+}
+
+.admin-stat-label {
+    font-size: 0.72rem;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+.admin-stat-card.green .admin-stat-label { color: #d4e6cc; }
+
+.admin-stat-value {
+    font-size: 2rem;
+    font-weight: bold;
+    color: #1a1a1a;
+}
+
+.admin-stat-card.green .admin-stat-value { color: #fff; }
+
+.admin-stat-icon {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+}
+
+/* =============================================
+   BUTTONS
+   ============================================= */
+.btn-admin-green {
+    background-color: #526441;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-admin-green:hover { background-color: #3f4f32; color: #fff; }
+
+.btn-admin-outline {
+    background-color: #fff;
+    color: #526441;
+    padding: 10px 20px;
+    border-radius: 20px;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: bold;
+    border: 1px solid #e8dfc0;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.btn-admin-outline:hover { background-color: #FFF3D3; }
+
+.btn-danger {
+    background-color: #fdecea;
+    color: #c0392b;
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid #f5c6cb;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.btn-danger:hover { background-color: #f5c6cb; }
+
+/* =============================================
+   FILTER BAR
+   ============================================= */
+.admin-filter-bar {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.admin-filter-input {
+    flex: 1;
+    min-width: 200px;
+    padding: 10px 16px;
+    border: 1px solid #e8dfc0;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    background: #fff;
+    outline: none;
+}
+
+.admin-filter-input:focus { border-color: #526441; }
+
+.admin-filter-select {
+    padding: 10px 16px;
+    border: 1px solid #e8dfc0;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    background: #fff;
+    color: #333;
+    cursor: pointer;
+    outline: none;
+}
+
+/* =============================================
+   USERS TABLE
+   ============================================= */
+.admin-table-wrap {
+    background: #FFF3D3;
+    border: 1px solid #e8dfc0;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.admin-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.admin-table thead {
+    background-color: #FFF3D3;
+}
+
+.admin-table thead th {
+    padding: 12px 16px;
+    text-align: left;
+    font-size: 0.75rem;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid #e8dfc0;
+}
+
+.admin-table tbody tr {
+    background-color: #fff;
+    border-bottom: 1px solid #f0e8d0;
+    transition: background 0.1s;
+}
+
+.admin-table tbody tr:last-child { border-bottom: none; }
+.admin-table tbody tr:hover { background-color: #FFF8EF; }
+
+.admin-table tbody td {
+    padding: 14px 16px;
+    font-size: 0.88rem;
+    vertical-align: middle;
+}
+
+/* USER ROW */
+.user-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-avatar-sm {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: #8DA179;
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.user-avatar-sm.admin-color { background-color: #F0E2B9; color: #526441; }
+
+.user-info strong { display: block; font-size: 0.88rem; color: #1a1a1a; }
+.user-info span   { font-size: 0.78rem; color: #888; }
+
+/* ROLE BADGES */
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: bold;
+}
+
+.badge-admin { background-color: #526441; color: #fff; }
+.badge-user  { background-color: #3a2e2e; color: #fff; }
+
+/* STATUS */
+.status-dot {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.82rem;
+}
+
+.dot { width: 8px; height: 8px; border-radius: 50%; }
+.dot-active   { background-color: #526441; }
+.dot-inactive { background-color: #ccc; }
+.dot-online   { background-color: #27ae60; }
+
+/* TABLE FOOTER */
+.admin-table-footer {
+    padding: 12px 16px;
+    background: #FFF3D3;
+    border-top: 1px solid #e8dfc0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+    color: #888;
+}
+
+.pagination {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.page-btn {
+    width: 30px;
+    height: 30px;
+    border: 1px solid #e8dfc0;
+    border-radius: 6px;
+    background: #fff;
+    font-size: 0.82rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #555;
+}
+
+.page-btn.active {
+    background-color: #526441;
+    color: #fff;
+    border-color: #526441;
+}
+
+.page-btn:hover:not(.active) { background-color: #FFF3D3; }
+
+/* =============================================
+   SERVICES GRID (Manage Services)
+   ============================================= */
+.admin-services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.admin-service-card {
+    background: #FFF3D3;
+    border: 1px solid #e8dfc0;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.admin-service-card img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    display: block;
+}
+
+.admin-service-card-body {
+    padding: 16px;
+}
+
+.admin-service-card-body h4 {
+    font-size: 0.95rem;
+    color: #1a1a1a;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.admin-service-card-body p {
+    font-size: 0.82rem;
+    color: #666;
+    margin-bottom: 12px;
+    line-height: 1.5;
+}
+
+.admin-service-provider {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.admin-service-provider-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: #8DA179;
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.admin-service-provider span {
+    font-size: 0.8rem;
+    color: #526441;
+    font-weight: bold;
+}
+
+.admin-service-rating {
+    font-size: 0.78rem;
+    color: #888;
+    margin-left: auto;
+}
+
+/* =============================================
+   ROLE MANAGEMENT
+   ============================================= */
+.role-table-wrap {
+    background: #FFF3D3;
+    border: 1px solid #e8dfc0;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.role-table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.role-table-header h4 {
+    font-size: 1rem;
+    color: #526441;
+    font-weight: bold;
+}
+
+/* =============================================
+   ADMIN FOOTER
+   ============================================= */
+.admin-footer {
+    background-color: #FFF3D3;
+    color: #526441;
+    text-align: center;
+    padding: 14px;
+    font-size: 0.82rem;
+    border-top: 1px solid #e8dfc0;
+}

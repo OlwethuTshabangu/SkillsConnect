@@ -1,10 +1,15 @@
 <?php
 session_start();
 include 'config.php';
+include 'lang.php';
 
 // Redirect to login if not logged in
 if (!isset($_SESSION['user_id'])) {
     header("Location: login.php");
+    exit();
+}
+if ($_SESSION['role'] == 'admin') {
+    header("Location: admin/admin_dashboard.php");
     exit();
 }
 
@@ -42,6 +47,8 @@ $total_spent  = $spent_row['total_spent'] ?? 0;
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard - SkillsConnect</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" 
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body class="dashboard-body">
 
@@ -59,7 +66,7 @@ $total_spent  = $spent_row['total_spent'] ?? 0;
             <input type="text" placeholder="Search skills...">
             <span>🔍</span>
         </div>
-        <a href="services.php" class="btn-green">Start Selling</a>
+        <a href="add_service.php" class="btn-green">Start Selling</a>
     </div>
 </nav>
 
@@ -80,18 +87,18 @@ $total_spent  = $spent_row['total_spent'] ?? 0;
         <p class="sidebar-label">WORKSPACE</p>
 
         <nav class="dash-nav">
-            <a href="dashboard.php" class="dash-link active">
-                <span class="dash-icon">▦</span> Overview
-            </a>
-            <a href="dashboard.php" class="dash-link">
-                <span class="dash-icon">📅</span> My Bookings
-            </a>
-            <a href="services.php" class="dash-link">
-                <span class="dash-icon">🛠</span> My Services
-            </a>
-            <a href="services.php" class="dash-link">
-                <span class="dash-icon">＋</span> Add Service
-            </a>
+            <a href="dashboard.php" class="dash-link active">  
+            <span class="dash-icon">&#9632;</span> <?php echo $lang['overview']; ?>
+        </a>
+            <<a href="dashboard.php" class="dash-link">    
+            <span class="dash-icon">&#128197;</span> <?php echo $lang['my_bookings']; ?>
+        </a>
+            <<a href="add_service.php" class="dash-link">   
+            <span class="dash-icon">&#9881;</span> <?php echo $lang['my_services']; ?>
+        </a>
+            <a href="add_service.php" class="dash-link">    
+            <span class="dash-icon">&#43;</span> <?php echo $lang['add_service']; ?>
+        </a>
         </nav>
 
         <div class="dash-divider"></div>
@@ -100,9 +107,9 @@ $total_spent  = $spent_row['total_spent'] ?? 0;
             <a href="#" class="dash-link">
                 <span class="dash-icon">⚙</span> Settings
             </a>
-            <a href="logout.php" class="dash-link signout">
-                <span class="dash-icon">→</span> Sign Out
-            </a>
+            <<a href="logout.php" class="dash-link signout">    
+            <span class="dash-icon">&#8594;</span> <?php echo $lang['sign_out']; ?>
+        </a>
         </nav>
 
     </aside>
@@ -113,21 +120,27 @@ $total_spent  = $spent_row['total_spent'] ?? 0;
         <!-- GREETING -->
         <div class="dash-greeting">
             <div>
-                <h2>Good morning, <?php echo htmlspecialchars($user_name); ?>.</h2>
-                <p class="muted">You have <?php echo $total_bookings; ?> booking(s) on this account.</p>
+                <h2><?php echo $lang['good_morning']; ?>, <?php echo htmlspecialchars($user_name); ?>.</h2>
+                <p class="muted"><?php echo $lang['bookings_today']; ?></p>
             </div>
             <div class="dash-actions">
                 <a href="#" class="btn-analytics">View Analytics</a>
-                <a href="services.php" class="btn-green">+ Service</a>
+                <a href="add_service.php" class="btn-green">+ Service</a>
             </div>
         </div>
+        
+        <?php if (isset($_GET['payment']) && $_GET['payment'] == 'success'): ?>   
+            <div class="info-msg" style="margin-bottom:20px;">       
+            ✓ Payment successful! Your booking has been confirmed.   
+        </div>
+        <?php endif; ?>
 
         <!-- STATS CARDS -->
         <div class="stats-grid">
 
             <div class="stat-card green-tint">
                 <div class="stat-icon">💰</div>
-                <p class="stat-label">Monthly Earnings (This Month)</p>
+                <p class="stat-label"><?php echo $lang['monthly_earnings']; ?></p>
                 <h3 class="stat-value">
                     R<?php echo number_format($total_spent, 2); ?>
                 </h3>
@@ -135,13 +148,13 @@ $total_spent  = $spent_row['total_spent'] ?? 0;
 
             <div class="stat-card pink-tint">
                 <div class="stat-icon">👥</div>
-                <p class="stat-label">Total Bookings</p>
+                <p class="stat-label"><?php echo $lang['total_bookings']; ?></p>
                 <h3 class="stat-value"><?php echo $total_bookings; ?></h3>
             </div>
 
             <div class="stat-card olive-tint">
                 <div class="stat-icon">⭐</div>
-                <p class="stat-label">Avg. Rating</p>
+                <p class="stat-label"><?php echo $lang['avg_rating']; ?></p>
                 <h3 class="stat-value">4.92</h3>
             </div>
 
@@ -152,7 +165,7 @@ $total_spent  = $spent_row['total_spent'] ?? 0;
 
             <!-- UPCOMING BOOKINGS -->
             <div class="dash-bookings">
-                <h4>Upcoming Bookings <span class="dot-green">●</span></h4>
+                <h4><?php echo $lang['upcoming_bookings']; ?> <span class="dot-green">&#9679;</span></h4>
 
                 <?php
                 // Reset result pointer to show bookings
@@ -183,8 +196,8 @@ $total_spent  = $spent_row['total_spent'] ?? 0;
             <!-- RECENT MESSAGES (static for now) -->
             <div class="dash-messages">
                 <div class="messages-header">
-                    <h4>Recent Messages</h4>
-                    <a href="#" class="view-all">See all</a>
+                    <h4><?php echo $lang['recent_messages']; ?></h4>
+                    <a href="#" class="view-all"><?php echo $lang['see_all']; ?></a>
                 </div>
 
                 <div class="message-row">

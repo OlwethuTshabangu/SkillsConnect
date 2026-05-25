@@ -3,12 +3,7 @@ error_reporting(E_ALL);
 ini_set('display_errors', 1);
 session_start();
 include 'config.php';
-
-// Redirect to login if not logged in
-if (!isset($_SESSION['user_id'])) {
-    header("Location: login.php?msg=Please log in to book a service");
-    exit();
-}
+include 'lang.php';
 
 // Check that a service was selected via the URL
 if (!isset($_GET['service_id'])) {
@@ -31,18 +26,18 @@ $error = "";
 
 // Handle form submission
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $date = mysqli_real_escape_string($conn, $_POST['date']);
-    $time = mysqli_real_escape_string($conn, $_POST['time']);
+    $date    = mysqli_real_escape_string($conn, $_POST['date']);
+    $time    = mysqli_real_escape_string($conn, $_POST['time']);
+    $user_id = 1;
 
     if (empty($date) || empty($time)) {
         $error = "Please select both a date and a time slot.";
     } else {
-        // Insert booking into database
         $insert = "INSERT INTO bookings (date, time, user_id, service_id) 
                    VALUES ('$date', '$time', $user_id, $service_id)";
 
         if (mysqli_query($conn, $insert)) {
-            // Redirect to payment page after booking saved
+            // Redirect to payment page after booking is saved
             header("Location: payment.php?service_id=" . $service_id);
             exit();
         } else {
@@ -59,6 +54,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Book a Service - SkillsConnect</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" 
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
 
@@ -88,7 +85,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     <!-- LEFT SIDE -->
     <div class="booking-left">
-        <h3 class="confirm-title">Confirm</h3>
+        <h3 class="confirm-title"><?php echo $lang['confirm']; ?></h3>
 
         <!-- SERVICE SUMMARY BOX -->
         <div class="booking-service-box">
@@ -111,7 +108,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         <form method="POST" action="booking.php?service_id=<?php echo $service_id; ?>" id="bookingForm">
 
             <!-- DATE AND TIME -->
-            <h4 class="section-title">Select Date &amp; Time</h4>
+            <h4 class="section-title"><?php echo $lang['select_date']; ?></h4>
 
             <div class="calendar-time-row">
 
@@ -145,7 +142,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
             </div>
 
             <!-- PROJECT DETAILS -->
-            <h4 class="section-title" style="margin-top:28px;">Project Details</h4>
+            <h4 class="section-title" style="margin-top:28px;"><?php echo $lang['project_details']; ?></h4>
             <textarea
                 class="project-notes"
                 placeholder="Describe your needs, specific requirements, or any concerns..."
@@ -160,23 +157,22 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     <!-- RIGHT SIDE — BOOKING SUMMARY -->
     <div class="booking-summary">
-        <h4>Booking Summary</h4>
+        <h4><?php echo $lang['booking_summary']; ?></h4>
 
         <div class="summary-row">
             <span><?php echo htmlspecialchars($service['title']); ?></span>
             <span>R<?php echo number_format($service['price'], 2); ?></span>
         </div>
-        <p class="muted" style="font-size:0.8rem; margin-bottom:16px;">Single Session</p>
+        <p class="muted" style="font-size:0.8rem; margin-bottom:16px;"><?php echo $lang['single_session']; ?></p>
 
         <div class="summary-total">
-            <span>Total</span>
+            <span><?php echo $lang['total']; ?></span>
             <strong>R<?php echo number_format($service['price'], 2); ?></strong>
         </div>
 
         <div class="payment-method">
-            <span>•••• 4242</span>
-            <a href="#" class="change-link">CHANGE</a>
-        </div>
+        <span>&#128274; Secured by PayFast</span>
+    </div>
 
         <!-- Triggers the hidden form submit -->
         <button type="button" class="btn-auth" onclick="document.getElementById('submitBtn').click()">

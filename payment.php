@@ -3,6 +3,7 @@ error_reporting(E_ALL);
 ini_set('display_errors', 1);
 session_start();
 include 'config.php';
+include 'lang.php';
 
 $service_id = isset($_GET['service_id']) ? intval($_GET['service_id']) : 0;
 
@@ -33,6 +34,8 @@ $cancel_url   = "http://localhost/skillconnect/services.php";
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Payment - SkillsConnect</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" 
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
 

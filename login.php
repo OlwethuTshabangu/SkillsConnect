@@ -1,6 +1,7 @@
 <?php
 session_start();
 include 'config.php';
+include 'lang.php';
 
 $error = "";
 
@@ -16,19 +17,23 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     // Check if user exists and password matches
     if ($user && $password == $user['password']) {
+
         // Save user info in session
         $_SESSION['user_id'] = $user['user_id'];
         $_SESSION['name']    = $user['name'];
         $_SESSION['role']    = $user['role'];
 
-        // Send admin to admin panel, users to home
+        // Admin goes to admin panel, users go to dashboard
         if ($user['role'] == 'admin') {
-            header("Location: admin/dashboard.php");
+            header("Location: admin/admin_dashboard.php");
+            exit();
         } else {
-            header("Location: index.php");
+            header("Location: dashboard.php");
+            exit();
         }
-        exit();
+
     } else {
+        // Wrong email or password
         $error = "Invalid email or password. Please try again.";
     }
 }
@@ -41,6 +46,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - SkillsConnect</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" 
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body class="auth-body">
 
@@ -56,63 +63,69 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
         <!-- RIGHT FORM PANEL -->
         <div class="auth-form-side">
-            <h3>Welcome Back</h3>
-            <p class="auth-sub">Enter your credentials.</p>
+            <h3><?php echo $lang['welcome_back']; ?></h3>
+            <p class="auth-sub"><?php echo $lang['enter_creds']; ?></p>
 
+            <!-- Show message if redirected from another page -->
+            <?php if (isset($_GET['msg'])): ?>
+                <div class="info-msg">
+                    <?php echo htmlspecialchars($_GET['msg']); ?>
+                </div>
+            <?php endif; ?>
+
+            <!-- Show error if login failed -->
             <?php if ($error): ?>
                 <p class="error-msg"><?php echo $error; ?></p>
             <?php endif; ?>
 
             <form method="POST" action="login.php">
 
-                <label for="email">Email Address</label>
-                <input 
-                    type="email" 
-                    id="email" 
-                    name="email" 
-                    placeholder="name@domain.com" 
+                <label for="email"><?php echo $lang['email']; ?></label>
+                <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="name@domain.com"
                     required
                 >
 
                 <div class="password-row">
-                    <label for="password">Password</label>
-                    <a href="#" class="forgot-link">Forgot Password?</a>
+                    <label for="password"><?php echo $lang['password']; ?></label>
+                    <a href="#" class="forgot-link"><?php echo $lang['forgot_password']; ?></a>
                 </div>
+
                 <div class="password-wrap">
-                    <input 
-                        type="password" 
-                        id="password" 
-                        name="password" 
-                        placeholder="••••••••" 
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="••••••••"
                         required
                     >
-                    <!-- Toggle password visibility -->
                     <span class="eye-icon" onclick="togglePassword()">👁</span>
                 </div>
 
                 <div class="checkbox-row">
                     <input type="checkbox" id="remember" name="remember">
-                    <label for="remember" class="checkbox-label">Keep me signed in</label>
+                    <label for="remember" class="checkbox-label"><?php echo $lang['keep_signed']; ?></label>
                 </div>
 
                 <button type="submit" class="btn-auth">
-                    Sign In to SkillsConnect →
+                    <?php echo $lang['sign_in']; ?> &#8594;
                 </button>
 
             </form>
 
-            <div class="divider"><span>OR CONTINUE WITH</span></div>
+            <div class="divider"><span><?php echo $lang['or_continue']; ?></span></div>
 
             <div class="social-buttons">
                 <button class="btn-social">Google</button>
                 <button class="btn-social">Apple</button>
             </div>
 
-            <p class="auth-switch">
-                New here? <a href="register.php">Register</a>
-            </p>
-        </div>
+            <p class="auth-switch"><?php echo $lang['new_here']; ?> <a href="register.php"><?php echo $lang['register']; ?></a></p>
 
+        </div>
     </div>
 </div>
 

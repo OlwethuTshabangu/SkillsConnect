@@ -1,6 +1,7 @@
 <?php
 session_start();
 include 'config.php';
+include 'lang.php';
 
 $error   = "";
 $success = "";
@@ -45,6 +46,8 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register - SkillsConnect</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" 
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body class="auth-body">
 
@@ -61,12 +64,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     <!-- LEFT TEXT -->
     <div class="register-left">
-        <h1>Begin your <span class="green-text">creative</span><br>journey.</h1>
+        <h1><?php echo $lang['begin_journey']; ?> <span class="green-text"><?php echo $lang['creative']; ?></span><br><?php echo $lang['journey']; ?></h1>
     </div>
 
     <!-- RIGHT FORM CARD -->
     <div class="register-card">
-        <h3>Create Account</h3>
+        <h3><?php echo $lang['create_account']; ?></h3>
         <div class="form-underline"></div>
 
         <?php if ($success): ?>
@@ -84,7 +87,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
             <form method="POST" action="register.php">
 
-                <label for="name">Full Name</label>
+                <label for="name"><?php echo $lang['full_name']; ?></label>
                 <input 
                     type="text" 
                     id="name" 
@@ -93,7 +96,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                     required
                 >
 
-                <label for="email">Email Address</label>
+                <label for="email"><?php echo $lang['email']; ?></label>
                 <input 
                     type="email" 
                     id="email" 
@@ -104,7 +107,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
                 <div class="two-col">
                     <div>
-                        <label for="password">Password</label>
+                        <label for="password"><?php echo $lang['password']; ?></label>
                         <div class="password-wrap">
                             <input 
                                 type="password" 
@@ -117,7 +120,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                         </div>
                     </div>
                     <div>
-                        <label for="confirm_password">Confirm Password</label>
+                        <label for="confirm_password"><?php echo $lang['confirm_password']; ?></label>
                         <input 
                             type="password" 
                             id="confirm_password" 
@@ -131,12 +134,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 <div class="checkbox-row">
                     <input type="checkbox" id="terms" name="terms" required>
                     <label for="terms" class="checkbox-label">
-                        I agree to the Terms of Service and Community Guidelines.
+                        <?php echo $lang['agree_terms']; ?>
                     </label>
                 </div>
 
                 <button type="submit" class="btn-auth">
-                    Create My Account →
+                    <?php echo $lang['create_btn']; ?> &#8594;
                 </button>
 
             </form>
