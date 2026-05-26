@@ -39,21 +39,21 @@ $total_bookings = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as tot
 
         <nav class="admin-nav">
             <a href="admin_dashboard.php" class="admin-link active">
-                <span class="admin-icon">▦</span> Overview
+                <i class="fa fa-chart-pie admin-icon"></i> Overview
             </a>
             <a href="manage_users.php" class="admin-link">
-                <span class="admin-icon">👥</span> Manage Users
+                <i class="fa fa-users admin-icon"></i> Manage Users
             </a>
             <a href="manage_services.php" class="admin-link">
-                <span class="admin-icon">🛠</span> Manage Services
+                <i class="fa fa-wrench admin-icon"></i> Manage Services
             </a>
             <a href="role_management.php" class="admin-link">
-                <span class="admin-icon">🔒</span> Role Management
+                <i class="fa fa-lock admin-icon"></i> Role Management
             </a>
         </nav>
 
         <a href="../logout.php" class="admin-link logout">
-            <span class="admin-icon">→</span> Logout
+            <i class="fa fa-sign-out-alt admin-icon"></i> Logout
         </a>
 
     </aside>
@@ -66,17 +66,16 @@ $total_bookings = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as tot
             <div class="admin-topbar-left">
                 <span class="admin-topbar-title">SkillsConnect Admin</span>
                 <div class="admin-search">
-                    <span>🔍</span>
+                    <i class="fa fa-search search-icon"></i>
                     <input type="text" placeholder="Search analytics or users...">
                 </div>
             </div>
             <div class="admin-topbar-right">
-                <span class="admin-topbar-icon">🔔</span>
-                <span class="admin-topbar-icon">⚙</span>
-                <div class="admin-user-badge">
-                    <div class="admin-avatar">A</div>
-                    Admin User
-                </div>
+                <i class="fa fa-bell admin-topbar-icon"></i>
+                <i class="fa fa-cog admin-topbar-icon"></i>
+                <div class="admin-avatar">
+                <?php echo strtoupper(substr($_SESSION['name'], 0, 1)); ?>
+            </div>
             </div>
         </div>
 

@@ -1865,3 +1865,62 @@ body {
 .lang-switcher select:focus {
     border-color: #A44A3F;
 }
+/* =============================================
+   FONT AWESOME ICON SIZES
+   ============================================= */
+.dash-icon {
+    width: 18px;
+    text-align: center;
+    font-size: 0.88rem;
+}
+
+.admin-icon {
+    width: 20px;
+    text-align: center;
+    font-size: 0.88rem;
+}
+
+.admin-topbar-icon {
+    font-size: 1rem;
+    cursor: pointer;
+    color: #A44A3F;
+}
+
+.search-icon {
+    font-size: 0.9rem;
+    color: #A44A3F;
+    cursor: pointer;
+}
+
+.stat-icon {
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+}
+
+.protect-icon {
+    font-size: 0.9rem;
+    color: #A44A3F;
+    flex-shrink: 0;
+}
+
+.eye-icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-size: 0.9rem;
+    color: #6B705C;
+}
+
+.skill-star {
+    font-size: 1.2rem;
+    display: block;
+    margin-bottom: 12px;
+    color: #fff;
+}
+
+.stars i {
+    color: #f0a500;
+    font-size: 0.85rem;
+}

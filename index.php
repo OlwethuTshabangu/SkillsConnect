@@ -32,7 +32,7 @@ include 'lang.php';
         <?php endif; ?>
     </div>
     <div class="nav-right">
-        <span class="search-icon">&#128269;</span>
+        <i class="fa fa-search search-icon"></i>
         <?php include 'language_switcher.php'; ?>
         <a href="add_service.php" class="btn-green">
             <?php echo $lang['start_selling']; ?>

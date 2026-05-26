@@ -47,24 +47,24 @@ $result = mysqli_query($conn, $sql);
             </div>
         </div>
 
-        <nav class="admin-nav">
-            <a href="dashboard.php" class="admin-link">
-                <span class="admin-icon">▦</span> Overview
-            </a>
-            <a href="manage_users.php" class="admin-link active">
-                <span class="admin-icon">👥</span> Manage Users
-            </a>
-            <a href="manage_services.php" class="admin-link">
-                <span class="admin-icon">🛠</span> Manage Services
-            </a>
-            <a href="role_management.php" class="admin-link">
-                <span class="admin-icon">🔒</span> Role Management
-            </a>
-        </nav>
+<nav class="admin-nav">
+    <a href="admin_dashboard.php" class="admin-link active">
+        <i class="fa fa-chart-pie admin-icon"></i> Overview
+    </a>
+    <a href="manage_users.php" class="admin-link">
+        <i class="fa fa-users admin-icon"></i> Manage Users
+    </a>
+    <a href="manage_services.php" class="admin-link">
+        <i class="fa fa-wrench admin-icon"></i> Manage Services
+    </a>
+    <a href="role_management.php" class="admin-link">
+        <i class="fa fa-lock admin-icon"></i> Role Management
+    </a>
+</nav>
 
-        <a href="../logout.php" class="admin-link logout">
-            <span class="admin-icon">→</span> Logout
-        </a>
+<a href="../logout.php" class="admin-link logout">
+    <i class="fa fa-sign-out-alt admin-icon"></i> Logout
+</a>
 
     </aside>
 
@@ -76,13 +76,13 @@ $result = mysqli_query($conn, $sql);
             <div class="admin-topbar-left">
                 <span class="admin-topbar-title">SkillsConnect Admin</span>
                 <div class="admin-search">
-                    <span>🔍</span>
+                    <i class="fa fa-search search-icon"></i>
                     <input type="text" id="searchInput" placeholder="Filter by name or email...">
                 </div>
             </div>
             <div class="admin-topbar-right">
-                <span class="admin-topbar-icon">🔔</span>
-                <span class="admin-topbar-icon">⚙</span>
+                <i class="fa fa-cog dash-icon"></i> <?php echo $lang['settings']; ?>
+                <span class="admin-topbar-icon"><i class="fa fa-filter"></i></span>
                 <div class="admin-user-badge">
                     <div class="admin-avatar">A</div>
                     Admin User
@@ -100,7 +100,7 @@ $result = mysqli_query($conn, $sql);
                     <p>Allows the administrator to view, search, and manage user accounts and their access levels.</p>
                 </div>
                 <a href="role_management.php" class="btn-admin-green">
-                    👤 Invite User
+                    <i class="fa fa-user-plus"></i> Invite User
                 </a>
             </div>
 
@@ -123,7 +123,7 @@ $result = mysqli_query($conn, $sql);
                     <option>Inactive</option>
                 </select>
                 <button class="btn-admin-green" onclick="filterUsers()">
-                    Apply Filters
+                    <i class="fa fa-filter"></i> Apply Filters
                 </button>
             </div>
 

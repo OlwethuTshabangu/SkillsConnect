@@ -60,7 +60,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         <a href="profile.php">Profile</a>
     </div>
     <div class="nav-right">
-        <span class="search-icon">🔍</span>
+        <i class="fa fa-search search-icon"></i>
         <a href="add_service.php" class="btn-green">Start Selling</a>
     </div>
 </nav>

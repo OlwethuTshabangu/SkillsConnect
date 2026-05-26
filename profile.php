@@ -52,7 +52,7 @@ while ($s = mysqli_fetch_assoc($services_result)) {
         <a href="register.php">Register</a>
     </div>
     <div class="nav-right">
-        <span class="search-icon">🔍</span>
+        <i class="fa fa-search search-icon"></i>
         <a href="add_service.php" class="btn-green">Start Selling</a>
     </div>
 </nav>
@@ -125,7 +125,7 @@ while ($s = mysqli_fetch_assoc($services_result)) {
 
               
                 <div class="profile-skill-card">
-                <span class="skill-star">✦</span>   
+                <i class="fa fa-star skill-star"></i>   
                 <ul class="skill-list">       
                 <?php foreach ($services as $s): ?>           
                     <li>• <?php echo htmlspecialchars($s['title']); ?></li>      
@@ -160,8 +160,8 @@ while ($s = mysqli_fetch_assoc($services_result)) {
                 <p class="muted">Hear from clients who have used this service</p>
             </div>
             <div class="review-arrows">
-                <button class="arrow-btn">←</button>
-                <button class="arrow-btn">→</button>
+                <button class="arrow-btn"><i class="fa fa-chevron-left"></i></button>
+                <button class="arrow-btn"><i class="fa fa-chevron-right"></i></button>
             </div>
         </div>
 
@@ -170,7 +170,13 @@ while ($s = mysqli_fetch_assoc($services_result)) {
                 <div class="reviewer-row">
                     <div class="reviewer-avatar">ET</div>
                     <strong>Elena Thorne</strong>
-                    <span class="stars">★★★★★</span>
+                    <span class="stars">
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                    <i class="fa fa-star"></i>
+                </span>
                 </div>
                 <p class="review-text">"Very helpful and patient tutor."</p>
             </div>
@@ -179,7 +185,13 @@ while ($s = mysqli_fetch_assoc($services_result)) {
                 <div class="reviewer-row">
                     <div class="reviewer-avatar">MC</div>
                     <strong>Marcus Chen</strong>
-                    <span class="stars">★★★★★</span>
+                    <span class="stars">
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                        <i class="fa fa-star"></i>
+                    </span>
                 </div>
                 <p class="review-text">"Great service, improved my marks a lot."</p>
             </div>

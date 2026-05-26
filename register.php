@@ -113,10 +113,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                                 type="password" 
                                 id="password" 
                                 name="password" 
-                                placeholder="••••••••" 
+                                placeholder="Enter your password" 
                                 required
                             >
-                            <span class="eye-icon" onclick="togglePassword()">👁</span>
+                            <i class="fa fa-eye eye-icon" onclick="togglePassword()"></i>
                         </div>
                     </div>
                     <div>
@@ -125,7 +125,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                             type="password" 
                             id="confirm_password" 
                             name="confirm_password" 
-                            placeholder="••••••••" 
+                            placeholder="Enter your password"
                             required
                         >
                     </div>

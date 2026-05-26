@@ -8,6 +8,8 @@ if (!isset($_SESSION['user_id'])) {
     header("Location: login.php");
     exit();
 }
+
+// Send admin to admin panel
 if ($_SESSION['role'] == 'admin') {
     header("Location: admin/admin_dashboard.php");
     exit();
@@ -17,23 +19,23 @@ $user_id   = $_SESSION['user_id'];
 $user_name = $_SESSION['name'];
 
 // Fetch this user's bookings
-$bookings_sql    = "SELECT b.*, s.title, s.price 
-                    FROM bookings b 
-                    JOIN services s ON b.service_id = s.service_id 
-                    WHERE b.user_id = $user_id 
+$bookings_sql    = "SELECT b.*, s.title, s.price
+                    FROM bookings b
+                    JOIN services s ON b.service_id = s.service_id
+                    WHERE b.user_id = $user_id
                     ORDER BY b.date DESC";
 $bookings_result = mysqli_query($conn, $bookings_sql);
 
 // Count total bookings
-$count_sql    = "SELECT COUNT(*) as total FROM bookings WHERE user_id = $user_id";
-$count_result = mysqli_query($conn, $count_sql);
-$count_row    = mysqli_fetch_assoc($count_result);
+$count_sql      = "SELECT COUNT(*) as total FROM bookings WHERE user_id = $user_id";
+$count_result   = mysqli_query($conn, $count_sql);
+$count_row      = mysqli_fetch_assoc($count_result);
 $total_bookings = $count_row['total'];
 
 // Calculate total spent
-$spent_sql    = "SELECT SUM(s.price) as total_spent 
-                 FROM bookings b 
-                 JOIN services s ON b.service_id = s.service_id 
+$spent_sql    = "SELECT SUM(s.price) as total_spent
+                 FROM bookings b
+                 JOIN services s ON b.service_id = s.service_id
                  WHERE b.user_id = $user_id";
 $spent_result = mysqli_query($conn, $spent_sql);
 $spent_row    = mysqli_fetch_assoc($spent_result);
@@ -47,8 +49,7 @@ $total_spent  = $spent_row['total_spent'] ?? 0;
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard - SkillsConnect</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" 
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body class="dashboard-body">
 
@@ -56,17 +57,20 @@ $total_spent  = $spent_row['total_spent'] ?? 0;
 <nav class="navbar">
     <span class="logo">SkillsConnect</span>
     <div class="nav-links">
-        <a href="index.php">Home</a>
-        <a href="services.php">Services</a>
-        <a href="dashboard.php" class="active">Dashboard</a>
-        <a href="profile.php">Profile</a>
+        <a href="index.php"><?php echo $lang['home']; ?></a>
+        <a href="services.php"><?php echo $lang['services']; ?></a>
+        <a href="dashboard.php" class="active"><?php echo $lang['dashboard']; ?></a>
+        <a href="profile.php"><?php echo $lang['profile']; ?></a>
     </div>
     <div class="nav-right">
         <div class="search-bar-nav">
             <input type="text" placeholder="Search skills...">
-            <span>🔍</span>
+            <i class="fa fa-search search-icon"></i>
         </div>
-        <a href="add_service.php" class="btn-green">Start Selling</a>
+        <?php include 'language_switcher.php'; ?>
+        <a href="add_service.php" class="btn-green">
+            <?php echo $lang['start_selling']; ?>
+        </a>
     </div>
 </nav>
 
@@ -76,40 +80,48 @@ $total_spent  = $spent_row['total_spent'] ?? 0;
     <!-- LEFT SIDEBAR -->
     <aside class="dashboard-sidebar">
 
-        <!-- USER AVATAR -->
+        <!-- USER AVATAR AND NAME -->
         <div class="dash-user">
             <div class="dash-avatar">
                 <?php echo strtoupper(substr($user_name, 0, 1)); ?>
             </div>
-            <span class="dash-username"><?php echo htmlspecialchars($user_name); ?></span>
+            <span class="dash-username">
+                <?php echo htmlspecialchars($user_name); ?>
+            </span>
         </div>
 
         <p class="sidebar-label">WORKSPACE</p>
 
         <nav class="dash-nav">
-            <a href="dashboard.php" class="dash-link active">  
-            <span class="dash-icon">&#9632;</span> <?php echo $lang['overview']; ?>
-        </a>
-            <<a href="dashboard.php" class="dash-link">    
-            <span class="dash-icon">&#128197;</span> <?php echo $lang['my_bookings']; ?>
-        </a>
-            <<a href="add_service.php" class="dash-link">   
-            <span class="dash-icon">&#9881;</span> <?php echo $lang['my_services']; ?>
-        </a>
-            <a href="add_service.php" class="dash-link">    
-            <span class="dash-icon">&#43;</span> <?php echo $lang['add_service']; ?>
-        </a>
+            <a href="dashboard.php" class="dash-link active">
+                <i class="fa fa-chart-pie dash-icon"></i>
+                <?php echo $lang['overview']; ?>
+            </a>
+            <a href="dashboard.php" class="dash-link">
+                <i class="fa fa-calendar dash-icon"></i>
+                <?php echo $lang['my_bookings']; ?>
+            </a>
+            <a href="add_service.php" class="dash-link">
+                <i class="fa fa-tools dash-icon"></i>
+                <?php echo $lang['my_services']; ?>
+            </a>
+            <a href="add_service.php" class="dash-link">
+                <i class="fa fa-plus dash-icon"></i>
+                <?php echo $lang['add_service']; ?>
+            </a>
         </nav>
 
         <div class="dash-divider"></div>
 
         <nav class="dash-nav">
             <a href="#" class="dash-link">
-                <span class="dash-icon">⚙</span> Settings
+                <i class="fa fa-cog dash-icon"></i>
+                <?php echo $lang['settings']; ?>
             </a>
-            <<a href="logout.php" class="dash-link signout">    
-            <span class="dash-icon">&#8594;</span> <?php echo $lang['sign_out']; ?>
-        </a>
+            <a href="logout.php" class="dash-link signout">
+                <i class="fa fa-sign-out-alt dash-icon"></i>
+                <?php echo $lang['sign_out']; ?>
+            </a>
         </nav>
 
     </aside>
@@ -117,43 +129,64 @@ $total_spent  = $spent_row['total_spent'] ?? 0;
     <!-- MAIN CONTENT -->
     <main class="dashboard-main">
 
+        <!-- PAYMENT SUCCESS MESSAGE -->
+        <?php if (isset($_GET['payment']) && $_GET['payment'] == 'success'): ?>
+            <div class="info-msg" style="margin-bottom:20px;">
+                <i class="fa fa-check-circle"></i>
+                Payment successful! Your booking has been confirmed.
+            </div>
+        <?php endif; ?>
+
         <!-- GREETING -->
         <div class="dash-greeting">
             <div>
-                <h2><?php echo $lang['good_morning']; ?>, <?php echo htmlspecialchars($user_name); ?>.</h2>
-                <p class="muted"><?php echo $lang['bookings_today']; ?></p>
+                <h2>
+                    <?php echo $lang['good_morning']; ?>,
+                    <?php echo htmlspecialchars($user_name); ?>.
+                </h2>
+                <p class="muted">
+                    You have <?php echo $total_bookings; ?>
+                    <?php echo $lang['bookings_today']; ?>
+                </p>
             </div>
             <div class="dash-actions">
-                <a href="#" class="btn-analytics">View Analytics</a>
-                <a href="add_service.php" class="btn-green">+ Service</a>
+                <a href="#" class="btn-analytics">
+                    <?php echo $lang['view_analytics']; ?>
+                </a>
+                <a href="add_service.php" class="btn-green">
+                    <i class="fa fa-plus"></i> Service
+                </a>
             </div>
         </div>
-        
-        <?php if (isset($_GET['payment']) && $_GET['payment'] == 'success'): ?>   
-            <div class="info-msg" style="margin-bottom:20px;">       
-            ✓ Payment successful! Your booking has been confirmed.   
-        </div>
-        <?php endif; ?>
 
         <!-- STATS CARDS -->
         <div class="stats-grid">
 
+            <!-- Monthly Earnings — R for Rands -->
             <div class="stat-card green-tint">
-                <div class="stat-icon">💰</div>
+                <div class="stat-icon">
+                    <i class="fa fa-coins"></i>
+                </div>
                 <p class="stat-label"><?php echo $lang['monthly_earnings']; ?></p>
                 <h3 class="stat-value">
                     R<?php echo number_format($total_spent, 2); ?>
                 </h3>
             </div>
 
+            <!-- Total Bookings -->
             <div class="stat-card pink-tint">
-                <div class="stat-icon">👥</div>
+                <div class="stat-icon">
+                    <i class="fa fa-calendar-check"></i>
+                </div>
                 <p class="stat-label"><?php echo $lang['total_bookings']; ?></p>
                 <h3 class="stat-value"><?php echo $total_bookings; ?></h3>
             </div>
 
+            <!-- Average Rating -->
             <div class="stat-card olive-tint">
-                <div class="stat-icon">⭐</div>
+                <div class="stat-icon">
+                    <i class="fa fa-star"></i>
+                </div>
                 <p class="stat-label"><?php echo $lang['avg_rating']; ?></p>
                 <h3 class="stat-value">4.92</h3>
             </div>
@@ -165,35 +198,47 @@ $total_spent  = $spent_row['total_spent'] ?? 0;
 
             <!-- UPCOMING BOOKINGS -->
             <div class="dash-bookings">
-                <h4><?php echo $lang['upcoming_bookings']; ?> <span class="dot-green">&#9679;</span></h4>
+                <h4>
+                    <?php echo $lang['upcoming_bookings']; ?>
+                    <span class="dot-green">
+                        <i class="fa fa-circle" style="font-size:0.5rem;"></i>
+                    </span>
+                </h4>
 
                 <?php
-                // Reset result pointer to show bookings
                 mysqli_data_seek($bookings_result, 0);
 
                 if (mysqli_num_rows($bookings_result) > 0) {
                     while ($booking = mysqli_fetch_assoc($bookings_result)) {
-                        // Determine status badge color
-                        $status     = $booking['status'] ?? 'pending';
+
+                        $status      = $booking['status'] ?? 'pending';
                         $badge_class = ($status == 'confirmed') ? 'badge-confirmed' : 'badge-pending';
 
                         echo "<div class='booking-row'>";
-                        echo "<div class='booking-thumb'>📋</div>";
+                        echo "<div class='booking-thumb'>";
+                        echo "<i class='fa fa-clipboard'></i>";
+                        echo "</div>";
                         echo "<div class='booking-info'>";
                         echo "<strong>" . htmlspecialchars($booking['title']) . "</strong>";
-                        echo "<span class='booking-date'>• " . $booking['date'] . " " . $booking['time'] . "</span>";
+                        echo "<span class='booking-date'>";
+                        echo "&#8226; " . $booking['date'] . " " . $booking['time'];
+                        echo "</span>";
                         echo "</div>";
                         echo "<span class='price-tag'>R" . number_format($booking['price'], 2) . "</span>";
                         echo "<span class='status-badge $badge_class'>" . strtoupper($status) . "</span>";
                         echo "</div>";
                     }
                 } else {
-                    echo "<p class='muted' style='padding:20px 0;'>No bookings yet. <a href='services.php' class='view-all'>Browse services →</a></p>";
+                    echo "<p class='muted' style='padding:20px 0;'>";
+                    echo $lang['no_bookings'] . " ";
+                    echo "<a href='services.php' class='view-all'>";
+                    echo $lang['browse_services_link'] . " &#8594;";
+                    echo "</a></p>";
                 }
                 ?>
             </div>
 
-            <!-- RECENT MESSAGES (static for now) -->
+            <!-- RECENT MESSAGES -->
             <div class="dash-messages">
                 <div class="messages-header">
                     <h4><?php echo $lang['recent_messages']; ?></h4>
@@ -215,6 +260,7 @@ $total_spent  = $spent_row['total_spent'] ?? 0;
                         <p>The glazing work looks great!</p>
                     </div>
                 </div>
+
             </div>
 
         </div>
@@ -224,7 +270,7 @@ $total_spent  = $spent_row['total_spent'] ?? 0;
 
 <!-- FOOTER -->
 <footer class="footer">
-    <p>&copy; <?php echo date('Y'); ?> SkillsConnect All Rights Reserved</p>
+    <p>&copy; <?php echo date('Y'); ?> <?php echo $lang['footer_text']; ?></p>
 </footer>
 
 <script src="script.js"></script>

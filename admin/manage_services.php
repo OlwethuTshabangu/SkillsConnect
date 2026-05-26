@@ -51,24 +51,24 @@ $result = mysqli_query($conn, $sql);
             </div>
         </div>
 
-        <nav class="admin-nav">
-            <a href="admin_dashboard.php" class="admin-link">
-                <span class="admin-icon">▦</span> Overview
-            </a>
-            <a href="manage_users.php" class="admin-link">
-                <span class="admin-icon">👥</span> Manage Users
-            </a>
-            <a href="manage_services.php" class="admin-link active">
-                <span class="admin-icon">🛠</span> Manage Services
-            </a>
-            <a href="role_management.php" class="admin-link">
-                <span class="admin-icon">🔒</span> Role Management
-            </a>
-        </nav>
+<nav class="admin-nav">
+    <a href="admin_dashboard.php" class="admin-link active">
+        <i class="fa fa-chart-pie admin-icon"></i> Overview
+    </a>
+    <a href="manage_users.php" class="admin-link">
+        <i class="fa fa-users admin-icon"></i> Manage Users
+    </a>
+    <a href="manage_services.php" class="admin-link">
+        <i class="fa fa-wrench admin-icon"></i> Manage Services
+    </a>
+    <a href="role_management.php" class="admin-link">
+        <i class="fa fa-lock admin-icon"></i> Role Management
+    </a>
+</nav>
 
-        <a href="../logout.php" class="admin-link logout">
-            <span class="admin-icon">→</span> Logout
-        </a>
+<a href="../logout.php" class="admin-link logout">
+    <i class="fa fa-sign-out-alt admin-icon"></i> Logout
+</a>
 
     </aside>
 
@@ -80,13 +80,14 @@ $result = mysqli_query($conn, $sql);
             <div class="admin-topbar-left">
                 <span class="admin-topbar-title">SkillsConnect Admin</span>
                 <div class="admin-search">
-                    <span>🔍</span>
+                    <i class="fa fa-search search-icon"></i>
                     <input type="text" placeholder="Search services, sellers, or categories...">
                 </div>
             </div>
             <div class="admin-topbar-right">
-                <span class="admin-topbar-icon">🔔</span>
-                <span class="admin-topbar-icon">⚙</span>
+                <i class="fa fa-bell admin-topbar-icon"></i>
+                <i class="fa fa-cog dash-icon"></i> <?php echo $lang['settings']; ?>
+
                 <div class="admin-user-badge">
                     <span style="font-size:0.75rem; color:#888;">SYSTEM</span>
                     <div class="admin-avatar">A</div>
@@ -105,7 +106,7 @@ $result = mysqli_query($conn, $sql);
                     <p>Enables the administrator to monitor, approve, and remove services listed on the platform.</p>
                 </div>
                 <div style="display:flex; gap:10px;">
-                    <button class="btn-admin-outline">⚙ Filter</button>
+                    <button class="btn-admin-outline"><i class="fa fa-filter"></i> Filter</button>
                     <a href="../add_service.php" class="btn-admin-green">+ Feature Service</a>
                 </div>
             </div>
@@ -185,7 +186,7 @@ $result = mysqli_query($conn, $sql);
                                 <a href='manage_services.php?delete=" . $row['service_id'] . "'
                                    class='btn-danger'
                                    onclick=\"return confirm('Delete this service?')\">
-                                    🗑 Delete
+                                    <i class="fa fa-trash"></i> Delete
                                 </a>
                             </div>
                         </div>";

@@ -69,7 +69,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         <a href="register.php">Register</a>
     </div>
     <div class="nav-right">
-        <span class="search-icon">🔍</span>
+        <i class="fa fa-search search-icon"></i>
         <a href="register.php" class="btn-green">Start Selling</a>
     </div>
 </nav>
@@ -174,10 +174,20 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         <span>&#128274; Secured by PayFast</span>
     </div>
 
-        <!-- Triggers the hidden form submit -->
-        <button type="button" class="btn-auth" onclick="document.getElementById('submitBtn').click()">
-            Confirm →
+    <!-- Replace the button with this: -->
+
+    <?php if (isset($_SESSION['user_id'])): ?>
+    
+        <button type="button" class="btn-auth"
+            onclick="document.getElementById('submitBtn').click()"> 
+            <?php echo $lang['confirm']; ?> &#8594;  
         </button>
+        <?php else: ?>
+            <a href="login.php?msg=Please log in to confirm your booking"
+            class="btn-auth"><i class="fa fa-plus"></i>
+            Login to Confirm &#8594;
+        </a>
+        <?php endif; ?>
 
         <a href="services.php" class="cancel-link">Cancel</a>
 

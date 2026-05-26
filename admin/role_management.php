@@ -51,24 +51,24 @@ $result = mysqli_query($conn, "SELECT * FROM users ORDER BY role DESC, name ASC"
             </div>
         </div>
 
-        <nav class="admin-nav">
-            <a href="admin_dashboard.php" class="admin-link">
-                <span class="admin-icon">▦</span> Overview
-            </a>
-            <a href="manage_users.php" class="admin-link">
-                <span class="admin-icon">👥</span> Manage Users
-            </a>
-            <a href="manage_services.php" class="admin-link">
-                <span class="admin-icon">🛠</span> Manage Services
-            </a>
-            <a href="role_management.php" class="admin-link active">
-                <span class="admin-icon">🔒</span> Role Management
-            </a>
-        </nav>
+<nav class="admin-nav">
+    <a href="admin_dashboard.php" class="admin-link active">
+        <i class="fa fa-chart-pie admin-icon"></i> Overview
+    </a>
+    <a href="manage_users.php" class="admin-link">
+        <i class="fa fa-users admin-icon"></i> Manage Users
+    </a>
+    <a href="manage_services.php" class="admin-link">
+        <i class="fa fa-wrench admin-icon"></i> Manage Services
+    </a>
+    <a href="role_management.php" class="admin-link">
+        <i class="fa fa-lock admin-icon"></i> Role Management
+    </a>
+</nav>
 
-        <a href="../logout.php" class="admin-link logout">
-            <span class="admin-icon">→</span> Logout
-        </a>
+<a href="../logout.php" class="admin-link logout">
+    <i class="fa fa-sign-out-alt admin-icon"></i> Logout
+</a>
 
     </aside>
 
@@ -80,17 +80,16 @@ $result = mysqli_query($conn, "SELECT * FROM users ORDER BY role DESC, name ASC"
             <div class="admin-topbar-left">
                 <span class="admin-topbar-title">SkillsConnect Admin</span>
                 <div class="admin-search">
-                    <span>🔍</span>
+                    <i class="fa fa-search search-icon"></i>
                     <input type="text" placeholder="Search members or roles...">
                 </div>
             </div>
             <div class="admin-topbar-right">
-                <span class="admin-topbar-icon">🔔</span>
-                <span class="admin-topbar-icon">⚙</span>
-                <div class="admin-user-badge">
-                    <div class="admin-avatar">A</div>
-                    Super Admin
-                </div>
+                <i class="fa fa-bell admin-topbar-icon"></i>
+                <i class="fa fa-cog admin-topbar-icon"></i>
+                 <div class="admin-avatar">
+                 <?php echo strtoupper(substr($_SESSION['name'], 0, 1)); ?>
+                </div>>
             </div>
         </div>
 
@@ -103,7 +102,7 @@ $result = mysqli_query($conn, "SELECT * FROM users ORDER BY role DESC, name ASC"
                     <h1>Role Based Access Control</h1>
                     <p>Controls user roles and permissions to ensure secure access using role-based access control (RBAC).</p>
                 </div>
-                <button class="btn-admin-green">+ Create Custom Role</button>
+                <button class="btn-admin-green"><i class="fa fa-plus"></i> Create Custom Role</button>
             </div>
 
             <!-- ACTIVE ADMINS CARD -->
@@ -118,8 +117,8 @@ $result = mysqli_query($conn, "SELECT * FROM users ORDER BY role DESC, name ASC"
                 <div class="role-table-header">
                     <h4>Member Permissions</h4>
                     <div style="display:flex; gap:10px;">
-                        <button class="btn-admin-outline">⚙ Filter</button>
-                        <button class="btn-admin-outline">↑ Export</button>
+                        <button class="btn-admin-outline"><i class="fa fa-filter"></i> Filter</button>
+                        <button class="btn-admin-outline"><i class="fa fa-arrow-up"></i> Export</button>
                     </div>
                 </div>
 

@@ -46,15 +46,26 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - SkillsConnect</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" 
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body class="auth-body">
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <span class="logo">SkillsConnect</span>
+    <div class="nav-links">
+        <a href="index.php"><?php echo $lang['home']; ?></a>
+        <a href="services.php"><?php echo $lang['services']; ?></a>
+    </div>
+    <div class="nav-right">
+        <?php include 'language_switcher.php'; ?>
+    </div>
+</nav>
 
 <div class="auth-wrapper">
     <div class="auth-card">
 
-        <!-- LEFT GREEN PANEL -->
+        <!-- LEFT PANEL -->
         <div class="auth-panel">
             <h2>SkillsConnect</h2>
             <p>Join our community of craftsmen, thinkers, and creators sharing skills.</p>
@@ -91,7 +102,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
                 <div class="password-row">
                     <label for="password"><?php echo $lang['password']; ?></label>
-                    <a href="#" class="forgot-link"><?php echo $lang['forgot_password']; ?></a>
+                    <a href="#" class="forgot-link">
+                        <?php echo $lang['forgot_password']; ?>
+                    </a>
                 </div>
 
                 <div class="password-wrap">
@@ -99,15 +112,18 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                         type="password"
                         id="password"
                         name="password"
-                        placeholder="••••••••"
+                        placeholder="Enter your password"
                         required
                     >
-                    <span class="eye-icon" onclick="togglePassword()">👁</span>
+                    <!-- Eye icon to show/hide password -->
+                    <i class="fa fa-eye eye-icon" onclick="togglePassword()"></i>
                 </div>
 
                 <div class="checkbox-row">
                     <input type="checkbox" id="remember" name="remember">
-                    <label for="remember" class="checkbox-label"><?php echo $lang['keep_signed']; ?></label>
+                    <label for="remember" class="checkbox-label">
+                        <?php echo $lang['keep_signed']; ?>
+                    </label>
                 </div>
 
                 <button type="submit" class="btn-auth">
@@ -116,14 +132,19 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
             </form>
 
-            <div class="divider"><span><?php echo $lang['or_continue']; ?></span></div>
+            <div class="divider">
+                <span><?php echo $lang['or_continue']; ?></span>
+            </div>
 
             <div class="social-buttons">
                 <button class="btn-social">Google</button>
                 <button class="btn-social">Apple</button>
             </div>
 
-            <p class="auth-switch"><?php echo $lang['new_here']; ?> <a href="register.php"><?php echo $lang['register']; ?></a></p>
+            <p class="auth-switch">
+                <?php echo $lang['new_here']; ?>
+                <a href="register.php"><?php echo $lang['register']; ?></a>
+            </p>
 
         </div>
     </div>
@@ -131,7 +152,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
 <!-- FOOTER -->
 <footer class="auth-footer">
-    <p>&copy; <?php echo date('Y'); ?> SkillsConnect All Rights Reserved</p>
+    <p>&copy; <?php echo date('Y'); ?> <?php echo $lang['footer_text']; ?></p>
 </footer>
 
 <script src="script.js"></script>
