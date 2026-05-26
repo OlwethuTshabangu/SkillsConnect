@@ -90,18 +90,17 @@ $total_spent  = $spent_row['total_spent'] ?? 0;
             </span>
         </div>
 
-        <p class="sidebar-label">WORKSPACE</p>
-
+        <!-- Sidebar navigation links -->
         <nav class="dash-nav">
             <a href="dashboard.php" class="dash-link active">
                 <i class="fa fa-chart-pie dash-icon"></i>
                 <?php echo $lang['overview']; ?>
             </a>
-            <a href="dashboard.php" class="dash-link">
+            <a href="my_bookings.php" class="dash-link">
                 <i class="fa fa-calendar dash-icon"></i>
                 <?php echo $lang['my_bookings']; ?>
             </a>
-            <a href="add_service.php" class="dash-link">
+            <a href="my_services.php" class="dash-link">
                 <i class="fa fa-tools dash-icon"></i>
                 <?php echo $lang['my_services']; ?>
             </a>
@@ -149,6 +148,13 @@ $total_spent  = $spent_row['total_spent'] ?? 0;
                     <?php echo $lang['bookings_today']; ?>
                 </p>
             </div>
+            
+            <div style="background:#fff; padding:10px; margin-bottom:10px; border:1px solid #ccc; font-size:0.8rem;">
+            <strong>DEBUG:</strong> 
+            Logged in as user_id: <?php echo $user_id; ?> | 
+            Total bookings found: <?php echo mysqli_num_rows($bookings_result); ?>
+
+        </div>
             <div class="dash-actions">
                 <a href="#" class="btn-analytics">
                     <?php echo $lang['view_analytics']; ?>
@@ -162,7 +168,6 @@ $total_spent  = $spent_row['total_spent'] ?? 0;
         <!-- STATS CARDS -->
         <div class="stats-grid">
 
-            <!-- Monthly Earnings — R for Rands -->
             <div class="stat-card green-tint">
                 <div class="stat-icon">
                     <i class="fa fa-coins"></i>
@@ -173,7 +178,6 @@ $total_spent  = $spent_row['total_spent'] ?? 0;
                 </h3>
             </div>
 
-            <!-- Total Bookings -->
             <div class="stat-card pink-tint">
                 <div class="stat-icon">
                     <i class="fa fa-calendar-check"></i>
@@ -182,7 +186,6 @@ $total_spent  = $spent_row['total_spent'] ?? 0;
                 <h3 class="stat-value"><?php echo $total_bookings; ?></h3>
             </div>
 
-            <!-- Average Rating -->
             <div class="stat-card olive-tint">
                 <div class="stat-icon">
                     <i class="fa fa-star"></i>
@@ -260,11 +263,9 @@ $total_spent  = $spent_row['total_spent'] ?? 0;
                         <p>The glazing work looks great!</p>
                     </div>
                 </div>
-
             </div>
 
         </div>
-
     </main>
 </div>
 

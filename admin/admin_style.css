@@ -1,5 +1,5 @@
 /* =============================================
-   ADMIN STYLES
+   ADMIN STYLES — EARTHY RUST AND SAGE THEME
    ============================================= */
 * {
     box-sizing: border-box;
@@ -9,8 +9,8 @@
 
 body {
     font-family: Arial, sans-serif;
-    background-color: #FFF8EF;
-    color: #333;
+    background-color: #F2E8CF;
+    color: #432818;
     font-size: 15px;
 }
 
@@ -28,8 +28,8 @@ body {
 .admin-sidebar {
     width: 200px;
     min-width: 180px;
-    background-color: #FFF8EF;
-    border-right: 1px solid #e8dfc0;
+    background-color: #E7D7C1;
+    border-right: 1px solid #BC8A5F;
     padding: 24px 16px;
     display: flex;
     flex-direction: column;
@@ -45,7 +45,7 @@ body {
     gap: 10px;
     margin-bottom: 28px;
     padding: 10px;
-    background-color: #526441;
+    background-color: #A44A3F;
     border-radius: 10px;
 }
 
@@ -58,7 +58,7 @@ body {
     align-items: center;
     justify-content: center;
     font-size: 1rem;
-    color: #526441;
+    color: #A44A3F;
     font-weight: bold;
 }
 
@@ -71,7 +71,7 @@ body {
 
 .admin-logo-text p {
     font-size: 0.65rem;
-    color: #d4e6cc;
+    color: #f5d5d0;
     text-transform: uppercase;
     letter-spacing: 0.5px;
 }
@@ -90,19 +90,19 @@ body {
     padding: 10px 12px;
     border-radius: 8px;
     text-decoration: none;
-    color: #555;
+    color: #432818;
     font-size: 0.88rem;
     transition: background 0.15s;
 }
 
 .admin-link:hover {
-    background-color: #F0E2B9;
-    color: #526441;
+    background-color: #DDBEA9;
+    color: #A44A3F;
 }
 
 .admin-link.active {
-    background-color: #F0E2B9;
-    color: #526441;
+    background-color: #DDBEA9;
+    color: #A44A3F;
     font-weight: bold;
 }
 
@@ -116,7 +116,11 @@ body {
     background-color: #fdecea;
 }
 
-.admin-icon { font-size: 1rem; width: 20px; text-align: center; }
+.admin-icon {
+    font-size: 0.9rem;
+    width: 20px;
+    text-align: center;
+}
 
 /* =============================================
    MAIN CONTENT
@@ -130,8 +134,8 @@ body {
 
 /* TOP NAVBAR */
 .admin-topbar {
-    background-color: #fff;
-    border-bottom: 1px solid #e8dfc0;
+    background-color: #E7D7C1;
+    border-bottom: 1px solid #BC8A5F;
     padding: 12px 30px;
     display: flex;
     align-items: center;
@@ -150,15 +154,15 @@ body {
 .admin-topbar-title {
     font-size: 1rem;
     font-weight: bold;
-    color: #526441;
+    color: #A44A3F;
 }
 
 .admin-search {
     display: flex;
     align-items: center;
     gap: 8px;
-    background: #FFF8EF;
-    border: 1px solid #e8dfc0;
+    background: #fff;
+    border: 1px solid #BC8A5F;
     border-radius: 20px;
     padding: 7px 16px;
     width: 260px;
@@ -170,7 +174,7 @@ body {
     outline: none;
     font-size: 0.85rem;
     width: 100%;
-    color: #333;
+    color: #432818;
 }
 
 .admin-topbar-right {
@@ -180,9 +184,9 @@ body {
 }
 
 .admin-topbar-icon {
-    font-size: 1.1rem;
+    font-size: 1rem;
     cursor: pointer;
-    color: #526441;
+    color: #A44A3F;
 }
 
 .admin-user-badge {
@@ -190,7 +194,7 @@ body {
     align-items: center;
     gap: 8px;
     font-size: 0.82rem;
-    color: #526441;
+    color: #A44A3F;
     font-weight: bold;
 }
 
@@ -198,7 +202,7 @@ body {
     width: 34px;
     height: 34px;
     border-radius: 50%;
-    background-color: #526441;
+    background-color: #A44A3F;
     color: #fff;
     font-size: 0.75rem;
     font-weight: bold;
@@ -211,6 +215,7 @@ body {
 .admin-content {
     padding: 32px 30px;
     flex: 1;
+    background-color: #F2E8CF;
 }
 
 .admin-page-header {
@@ -224,12 +229,12 @@ body {
 
 .admin-page-header h1 {
     font-size: 1.8rem;
-    color: #1a1a1a;
+    color: #432818;
     margin-bottom: 6px;
 }
 
 .admin-page-header p {
-    color: #888;
+    color: #7a6652;
     font-size: 0.88rem;
     max-width: 500px;
 }
@@ -245,21 +250,21 @@ body {
 }
 
 .admin-stat-card {
-    background-color: #FFF3D3;
-    border: 1px solid #e8dfc0;
+    background-color: #E7D7C1;
+    border: 1px solid #BC8A5F;
     border-radius: 12px;
     padding: 20px;
 }
 
 .admin-stat-card.green {
-    background-color: #526441;
+    background-color: #6B705C;
     color: #fff;
-    border-color: #526441;
+    border-color: #6B705C;
 }
 
 .admin-stat-label {
     font-size: 0.72rem;
-    color: #888;
+    color: #7a6652;
     text-transform: uppercase;
     letter-spacing: 0.5px;
     margin-bottom: 8px;
@@ -270,7 +275,7 @@ body {
 .admin-stat-value {
     font-size: 2rem;
     font-weight: bold;
-    color: #1a1a1a;
+    color: #432818;
 }
 
 .admin-stat-card.green .admin-stat-value { color: #fff; }
@@ -278,13 +283,16 @@ body {
 .admin-stat-icon {
     font-size: 1.2rem;
     margin-bottom: 8px;
+    color: #A44A3F;
 }
+
+.admin-stat-card.green .admin-stat-icon { color: #fff; }
 
 /* =============================================
    BUTTONS
    ============================================= */
 .btn-admin-green {
-    background-color: #526441;
+    background-color: #A44A3F;
     color: #fff;
     padding: 10px 20px;
     border-radius: 20px;
@@ -298,24 +306,24 @@ body {
     gap: 6px;
 }
 
-.btn-admin-green:hover { background-color: #3f4f32; color: #fff; }
+.btn-admin-green:hover { background-color: #7C362C; color: #fff; }
 
 .btn-admin-outline {
     background-color: #fff;
-    color: #526441;
+    color: #A44A3F;
     padding: 10px 20px;
     border-radius: 20px;
     text-decoration: none;
     font-size: 0.88rem;
     font-weight: bold;
-    border: 1px solid #e8dfc0;
+    border: 1px solid #BC8A5F;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
     gap: 6px;
 }
 
-.btn-admin-outline:hover { background-color: #FFF3D3; }
+.btn-admin-outline:hover { background-color: #E7D7C1; }
 
 .btn-danger {
     background-color: #fdecea;
@@ -326,6 +334,9 @@ body {
     cursor: pointer;
     font-size: 0.8rem;
     font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
 }
 
 .btn-danger:hover { background-color: #f5c6cb; }
@@ -345,22 +356,23 @@ body {
     flex: 1;
     min-width: 200px;
     padding: 10px 16px;
-    border: 1px solid #e8dfc0;
+    border: 1px solid #BC8A5F;
     border-radius: 8px;
     font-size: 0.88rem;
     background: #fff;
     outline: none;
+    color: #432818;
 }
 
-.admin-filter-input:focus { border-color: #526441; }
+.admin-filter-input:focus { border-color: #A44A3F; }
 
 .admin-filter-select {
     padding: 10px 16px;
-    border: 1px solid #e8dfc0;
+    border: 1px solid #BC8A5F;
     border-radius: 20px;
     font-size: 0.85rem;
     background: #fff;
-    color: #333;
+    color: #432818;
     cursor: pointer;
     outline: none;
 }
@@ -369,8 +381,8 @@ body {
    USERS TABLE
    ============================================= */
 .admin-table-wrap {
-    background: #FFF3D3;
-    border: 1px solid #e8dfc0;
+    background: #E7D7C1;
+    border: 1px solid #BC8A5F;
     border-radius: 12px;
     overflow: hidden;
 }
@@ -381,27 +393,27 @@ body {
 }
 
 .admin-table thead {
-    background-color: #FFF3D3;
+    background-color: #E7D7C1;
 }
 
 .admin-table thead th {
     padding: 12px 16px;
     text-align: left;
     font-size: 0.75rem;
-    color: #888;
+    color: #7a6652;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-    border-bottom: 1px solid #e8dfc0;
+    border-bottom: 1px solid #BC8A5F;
 }
 
 .admin-table tbody tr {
     background-color: #fff;
-    border-bottom: 1px solid #f0e8d0;
+    border-bottom: 1px solid #e8dfc0;
     transition: background 0.1s;
 }
 
 .admin-table tbody tr:last-child { border-bottom: none; }
-.admin-table tbody tr:hover { background-color: #FFF8EF; }
+.admin-table tbody tr:hover { background-color: #F2E8CF; }
 
 .admin-table tbody td {
     padding: 14px 16px;
@@ -420,7 +432,7 @@ body {
     width: 36px;
     height: 36px;
     border-radius: 50%;
-    background-color: #8DA179;
+    background-color: #6B705C;
     color: #fff;
     font-size: 0.75rem;
     font-weight: bold;
@@ -428,12 +440,17 @@ body {
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
+    min-width: 36px;
+    min-height: 36px;
 }
 
-.user-avatar-sm.admin-color { background-color: #F0E2B9; color: #526441; }
+.user-avatar-sm.admin-color {
+    background-color: #DDBEA9;
+    color: #A44A3F;
+}
 
-.user-info strong { display: block; font-size: 0.88rem; color: #1a1a1a; }
-.user-info span   { font-size: 0.78rem; color: #888; }
+.user-info strong { display: block; font-size: 0.88rem; color: #432818; }
+.user-info span   { font-size: 0.78rem; color: #7a6652; }
 
 /* ROLE BADGES */
 .badge {
@@ -444,8 +461,8 @@ body {
     font-weight: bold;
 }
 
-.badge-admin { background-color: #526441; color: #fff; }
-.badge-user  { background-color: #3a2e2e; color: #fff; }
+.badge-admin { background-color: #A44A3F; color: #fff; }
+.badge-user  { background-color: #432818; color: #fff; }
 
 /* STATUS */
 .status-dot {
@@ -453,23 +470,24 @@ body {
     align-items: center;
     gap: 6px;
     font-size: 0.82rem;
+    color: #432818;
 }
 
 .dot { width: 8px; height: 8px; border-radius: 50%; }
-.dot-active   { background-color: #526441; }
+.dot-active   { background-color: #6B705C; }
 .dot-inactive { background-color: #ccc; }
-.dot-online   { background-color: #27ae60; }
+.dot-online   { background-color: #A44A3F; }
 
 /* TABLE FOOTER */
 .admin-table-footer {
     padding: 12px 16px;
-    background: #FFF3D3;
-    border-top: 1px solid #e8dfc0;
+    background: #E7D7C1;
+    border-top: 1px solid #BC8A5F;
     display: flex;
     justify-content: space-between;
     align-items: center;
     font-size: 0.82rem;
-    color: #888;
+    color: #7a6652;
 }
 
 .pagination {
@@ -481,7 +499,7 @@ body {
 .page-btn {
     width: 30px;
     height: 30px;
-    border: 1px solid #e8dfc0;
+    border: 1px solid #BC8A5F;
     border-radius: 6px;
     background: #fff;
     font-size: 0.82rem;
@@ -489,19 +507,19 @@ body {
     display: flex;
     align-items: center;
     justify-content: center;
-    color: #555;
+    color: #432818;
 }
 
 .page-btn.active {
-    background-color: #526441;
+    background-color: #A44A3F;
     color: #fff;
-    border-color: #526441;
+    border-color: #A44A3F;
 }
 
-.page-btn:hover:not(.active) { background-color: #FFF3D3; }
+.page-btn:hover:not(.active) { background-color: #E7D7C1; }
 
 /* =============================================
-   SERVICES GRID (Manage Services)
+   SERVICES GRID
    ============================================= */
 .admin-services-grid {
     display: grid;
@@ -510,8 +528,8 @@ body {
 }
 
 .admin-service-card {
-    background: #FFF3D3;
-    border: 1px solid #e8dfc0;
+    background: #E7D7C1;
+    border: 1px solid #BC8A5F;
     border-radius: 12px;
     overflow: hidden;
 }
@@ -529,14 +547,14 @@ body {
 
 .admin-service-card-body h4 {
     font-size: 0.95rem;
-    color: #1a1a1a;
+    color: #432818;
     font-weight: bold;
     margin-bottom: 6px;
 }
 
 .admin-service-card-body p {
     font-size: 0.82rem;
-    color: #666;
+    color: #7a6652;
     margin-bottom: 12px;
     line-height: 1.5;
 }
@@ -552,7 +570,7 @@ body {
     width: 28px;
     height: 28px;
     border-radius: 50%;
-    background-color: #8DA179;
+    background-color: #6B705C;
     color: #fff;
     font-size: 0.65rem;
     font-weight: bold;
@@ -563,13 +581,13 @@ body {
 
 .admin-service-provider span {
     font-size: 0.8rem;
-    color: #526441;
+    color: #A44A3F;
     font-weight: bold;
 }
 
 .admin-service-rating {
     font-size: 0.78rem;
-    color: #888;
+    color: #7a6652;
     margin-left: auto;
 }
 
@@ -577,8 +595,8 @@ body {
    ROLE MANAGEMENT
    ============================================= */
 .role-table-wrap {
-    background: #FFF3D3;
-    border: 1px solid #e8dfc0;
+    background: #E7D7C1;
+    border: 1px solid #BC8A5F;
     border-radius: 12px;
     padding: 20px;
     margin-top: 20px;
@@ -593,7 +611,7 @@ body {
 
 .role-table-header h4 {
     font-size: 1rem;
-    color: #526441;
+    color: #A44A3F;
     font-weight: bold;
 }
 
@@ -601,10 +619,10 @@ body {
    ADMIN FOOTER
    ============================================= */
 .admin-footer {
-    background-color: #FFF3D3;
-    color: #526441;
+    background-color: #E7D7C1;
+    color: #432818;
     text-align: center;
     padding: 14px;
     font-size: 0.82rem;
-    border-top: 1px solid #e8dfc0;
+    border-top: 1px solid #BC8A5F;
 }
