@@ -65,7 +65,6 @@ if (isset($_GET['delete'])) {
             </span>
         </div>
 
-        <p class="sidebar-label">WORKSPACE</p>
 
         <nav class="dash-nav">
             <a href="dashboard.php" class="dash-link">
@@ -128,7 +127,7 @@ if (isset($_GET['delete'])) {
                                 <span class="price">
                                     R<?php echo number_format($row['price'], 2); ?>
                                 </span>
-                                <a href="my_services.php?delete=<?php echo $row['service_id']; ?>"
+                                <a href="my_services.php?delete=<?php echo $row['services_id']; ?>"
                                    class="btn-danger"
                                    onclick="return confirm('Delete this service?')">
                                     <i class="fa fa-trash"></i> Delete

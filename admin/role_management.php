@@ -12,8 +12,6 @@ if (!isset($_SESSION['user_id']) || $_SESSION['role'] !== 'admin') {
 if (isset($_POST['change_role'])) {
     $target_id = intval($_POST['user_id']);
     $new_role  = mysqli_real_escape_string($conn, $_POST['new_role']);
-
-    // Only allow valid roles
     if (in_array($new_role, ['admin', 'user'])) {
         mysqli_query($conn, "UPDATE users SET role = '$new_role' WHERE user_id = $target_id");
     }
@@ -35,6 +33,7 @@ $result = mysqli_query($conn, "SELECT * FROM users ORDER BY role DESC, name ASC"
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Role Management - SkillsConnect Admin</title>
     <link rel="stylesheet" href="admin_style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
 
@@ -42,34 +41,32 @@ $result = mysqli_query($conn, "SELECT * FROM users ORDER BY role DESC, name ASC"
 
     <!-- SIDEBAR -->
     <aside class="admin-sidebar">
-
         <div class="admin-logo">
-            <div class="admin-logo-icon">✕</div>
+            <div class="admin-logo-icon">SC</div>
             <div class="admin-logo-text">
                 <h4>Admin Console</h4>
                 <p>Management Suite</p>
             </div>
         </div>
 
-<nav class="admin-nav">
-    <a href="admin_dashboard.php" class="admin-link active">
-        <i class="fa fa-chart-pie admin-icon"></i> Overview
-    </a>
-    <a href="manage_users.php" class="admin-link">
-        <i class="fa fa-users admin-icon"></i> Manage Users
-    </a>
-    <a href="manage_services.php" class="admin-link">
-        <i class="fa fa-wrench admin-icon"></i> Manage Services
-    </a>
-    <a href="role_management.php" class="admin-link">
-        <i class="fa fa-lock admin-icon"></i> Role Management
-    </a>
-</nav>
+        <nav class="admin-nav">
+            <a href="admin_dashboard.php" class="admin-link">
+                <i class="fa fa-chart-pie admin-icon"></i> Overview
+            </a>
+            <a href="manage_users.php" class="admin-link">
+                <i class="fa fa-users admin-icon"></i> Manage Users
+            </a>
+            <a href="manage_services.php" class="admin-link">
+                <i class="fa fa-wrench admin-icon"></i> Manage Services
+            </a>
+            <a href="role_management.php" class="admin-link active">
+                <i class="fa fa-lock admin-icon"></i> Role Management
+            </a>
+        </nav>
 
-<a href="../logout.php" class="admin-link logout">
-    <i class="fa fa-sign-out-alt admin-icon"></i> Logout
-</a>
-
+        <a href="../logout.php" class="admin-link logout">
+            <i class="fa fa-sign-out-alt admin-icon"></i> Logout
+        </a>
     </aside>
 
     <!-- MAIN -->
@@ -80,35 +77,39 @@ $result = mysqli_query($conn, "SELECT * FROM users ORDER BY role DESC, name ASC"
             <div class="admin-topbar-left">
                 <span class="admin-topbar-title">SkillsConnect Admin</span>
                 <div class="admin-search">
-                    <i class="fa fa-search search-icon"></i>
+                    <i class="fa fa-search"></i>
                     <input type="text" placeholder="Search members or roles...">
                 </div>
             </div>
             <div class="admin-topbar-right">
                 <i class="fa fa-bell admin-topbar-icon"></i>
                 <i class="fa fa-cog admin-topbar-icon"></i>
-                 <div class="admin-avatar">
-                 <?php echo strtoupper(substr($_SESSION['name'], 0, 1)); ?>
-                </div>>
+                <div class="admin-user-badge">
+                    <div class="admin-avatar">
+                        <?php echo strtoupper(substr($_SESSION['name'], 0, 1)); ?>
+                    </div>
+                    <?php echo htmlspecialchars($_SESSION['name']); ?>
+                </div>
             </div>
         </div>
 
         <!-- CONTENT -->
         <div class="admin-content">
 
-            <!-- PAGE HEADER -->
             <div class="admin-page-header">
                 <div>
                     <h1>Role Based Access Control</h1>
-                    <p>Controls user roles and permissions to ensure secure access using role-based access control (RBAC).</p>
+                    <p>Controls user roles and permissions to ensure secure access using RBAC.</p>
                 </div>
-                <button class="btn-admin-green"><i class="fa fa-plus"></i> Create Custom Role</button>
+                <button class="btn-admin-green">
+                    <i class="fa fa-plus"></i> Create Custom Role
+                </button>
             </div>
 
             <!-- ACTIVE ADMINS CARD -->
-            <div style="background:#FFF3D3; border:1px solid #e8dfc0; border-radius:12px; padding:24px; display:inline-block; margin-bottom:24px; min-width:160px;">
-                <h2 style="font-size:2.5rem; color:#526441; font-weight:bold;"><?php echo $admin_count; ?></h2>
-                <p style="font-size:0.75rem; color:#888; text-transform:uppercase; letter-spacing:0.5px;">Active Admins</p>
+            <div class="admin-stat-card" style="display:inline-block; margin-bottom:24px; min-width:160px;">
+                <h2 class="admin-stat-value"><?php echo $admin_count; ?></h2>
+                <p class="admin-stat-label">Active Admins</p>
             </div>
 
             <!-- MEMBER PERMISSIONS TABLE -->
@@ -117,8 +118,12 @@ $result = mysqli_query($conn, "SELECT * FROM users ORDER BY role DESC, name ASC"
                 <div class="role-table-header">
                     <h4>Member Permissions</h4>
                     <div style="display:flex; gap:10px;">
-                        <button class="btn-admin-outline"><i class="fa fa-filter"></i> Filter</button>
-                        <button class="btn-admin-outline"><i class="fa fa-arrow-up"></i> Export</button>
+                        <button class="btn-admin-outline">
+                            <i class="fa fa-filter"></i> Filter
+                        </button>
+                        <button class="btn-admin-outline">
+                            <i class="fa fa-file-export"></i> Export
+                        </button>
                     </div>
                 </div>
 
@@ -136,7 +141,6 @@ $result = mysqli_query($conn, "SELECT * FROM users ORDER BY role DESC, name ASC"
                         <?php
                         while ($user = mysqli_fetch_assoc($result)) {
 
-                            // Get initials
                             $parts    = explode(' ', $user['name']);
                             $initials = strtoupper(substr($parts[0], 0, 1));
                             if (isset($parts[1])) {
@@ -144,6 +148,11 @@ $result = mysqli_query($conn, "SELECT * FROM users ORDER BY role DESC, name ASC"
                             }
 
                             $avatar_class = $user['role'] === 'admin' ? 'admin-color' : '';
+
+                            // Show correct role badge only
+                            $role_badge = $user['role'] === 'admin'
+                                ? "<span class='badge badge-admin'>ADMIN</span>"
+                                : "<span class='badge badge-user'>USER</span>";
 
                             echo "
                             <tr>
@@ -156,19 +165,15 @@ $result = mysqli_query($conn, "SELECT * FROM users ORDER BY role DESC, name ASC"
                                         </div>
                                     </div>
                                 </td>
-                                <td>
-                                    <span class='badge badge-admin'>ADMIN</span>
-                                    <span class='badge badge-user'>USER</span>
-                                </td>
-                                <td style='color:#888; font-size:0.82rem;'>Just now</td>
+                                <td>$role_badge</td>
+                                <td style='color:#7a6652; font-size:0.82rem;'>Just now</td>
                                 <td>
                                     <div class='status-dot'>
-                                        <span class='dot dot-online'></span> ONLINE
+                                        <span class='dot dot-online'></span> Online
                                     </div>
                                 </td>
                                 <td>
-                                    <!-- Change role form -->
-                                    <form method='POST' action='role_management.php' style='display:inline;'>
+                                    <form method='POST' action='role_management.php' style='display:flex; gap:6px; align-items:center;'>
                                         <input type='hidden' name='user_id' value='" . $user['user_id'] . "'>
                                         <select name='new_role' class='admin-filter-select' style='padding:4px 8px; font-size:0.78rem;'>
                                             <option value='user'" . ($user['role'] === 'user' ? ' selected' : '') . ">User</option>
@@ -185,22 +190,20 @@ $result = mysqli_query($conn, "SELECT * FROM users ORDER BY role DESC, name ASC"
                     </tbody>
                 </table>
 
-                <!-- TABLE FOOTER -->
                 <div class="admin-table-footer">
                     <span>Showing members</span>
                     <div class="pagination">
-                        <button class="page-btn">‹</button>
+                        <button class="page-btn"><i class="fa fa-chevron-left"></i></button>
                         <button class="page-btn active">1</button>
                         <button class="page-btn">2</button>
                         <button class="page-btn">3</button>
-                        <button class="page-btn">›</button>
+                        <button class="page-btn"><i class="fa fa-chevron-right"></i></button>
                     </div>
                 </div>
 
             </div>
         </div>
 
-        <!-- FOOTER -->
         <footer class="admin-footer">
             <p>&copy; <?php echo date('Y'); ?> SkillsConnect All Rights Reserved</p>
         </footer>

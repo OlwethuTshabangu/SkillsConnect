@@ -62,7 +62,6 @@ $result = mysqli_query($conn, $sql);
             </span>
         </div>
 
-        <p class="sidebar-label">WORKSPACE</p>
 
         <nav class="dash-nav">
             <a href="dashboard.php" class="dash-link">

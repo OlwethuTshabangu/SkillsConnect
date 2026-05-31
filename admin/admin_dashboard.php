@@ -21,6 +21,7 @@ $total_bookings = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as tot
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard - SkillsConnect</title>
     <link rel="stylesheet" href="admin_style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
 
@@ -28,9 +29,8 @@ $total_bookings = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as tot
 
     <!-- SIDEBAR -->
     <aside class="admin-sidebar">
-
         <div class="admin-logo">
-            <div class="admin-logo-icon">✕</div>
+            <div class="admin-logo-icon">SC</div>
             <div class="admin-logo-text">
                 <h4>Admin Console</h4>
                 <p>Management Suite</p>
@@ -55,7 +55,6 @@ $total_bookings = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as tot
         <a href="../logout.php" class="admin-link logout">
             <i class="fa fa-sign-out-alt admin-icon"></i> Logout
         </a>
-
     </aside>
 
     <!-- MAIN -->
@@ -66,27 +65,29 @@ $total_bookings = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as tot
             <div class="admin-topbar-left">
                 <span class="admin-topbar-title">SkillsConnect Admin</span>
                 <div class="admin-search">
-                    <i class="fa fa-search search-icon"></i>
+                    <i class="fa fa-search"></i>
                     <input type="text" placeholder="Search analytics or users...">
                 </div>
             </div>
             <div class="admin-topbar-right">
                 <i class="fa fa-bell admin-topbar-icon"></i>
                 <i class="fa fa-cog admin-topbar-icon"></i>
-                <div class="admin-avatar">
-                <?php echo strtoupper(substr($_SESSION['name'], 0, 1)); ?>
-            </div>
+                <div class="admin-user-badge">
+                    <div class="admin-avatar">
+                        <?php echo strtoupper(substr($_SESSION['name'], 0, 1)); ?>
+                    </div>
+                    <?php echo htmlspecialchars($_SESSION['name']); ?>
+                </div>
             </div>
         </div>
 
         <!-- CONTENT -->
         <div class="admin-content">
 
-            <!-- PAGE HEADER -->
             <div class="admin-page-header">
                 <div>
-                    <h1>Welcome, Admin</h1>
-                    <p>Provides a summary of platform activity, including total users, services, and bookings.</p>
+                    <h1>Welcome, <?php echo htmlspecialchars($_SESSION['name']); ?></h1>
+                    <p>Summary of platform activity including total users, services and bookings.</p>
                 </div>
             </div>
 
@@ -94,19 +95,25 @@ $total_bookings = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as tot
             <div class="admin-stats-grid">
 
                 <div class="admin-stat-card">
-                    <div class="admin-stat-icon">👥</div>
+                    <div class="admin-stat-icon">
+                        <i class="fa fa-users"></i>
+                    </div>
                     <p class="admin-stat-label">Total Users</p>
                     <h2 class="admin-stat-value"><?php echo $total_users; ?></h2>
                 </div>
 
                 <div class="admin-stat-card">
-                    <div class="admin-stat-icon">🛠</div>
+                    <div class="admin-stat-icon">
+                        <i class="fa fa-wrench"></i>
+                    </div>
                     <p class="admin-stat-label">Services</p>
                     <h2 class="admin-stat-value"><?php echo $total_services; ?></h2>
                 </div>
 
                 <div class="admin-stat-card green">
-                    <div class="admin-stat-icon">📅</div>
+                    <div class="admin-stat-icon">
+                        <i class="fa fa-calendar-check"></i>
+                    </div>
                     <p class="admin-stat-label">Monthly Bookings</p>
                     <h2 class="admin-stat-value"><?php echo $total_bookings; ?></h2>
                 </div>
@@ -115,7 +122,6 @@ $total_bookings = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as tot
 
         </div>
 
-        <!-- FOOTER -->
         <footer class="admin-footer">
             <p>&copy; <?php echo date('Y'); ?> SkillsConnect All Rights Reserved</p>
         </footer>

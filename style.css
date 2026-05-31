@@ -1924,3 +1924,42 @@ body {
     color: #f0a500;
     font-size: 0.85rem;
 }
+/* Delete button on my services page */
+.btn-danger {
+    background-color: #fdecea;
+    color: #c0392b;
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1px solid #f5c6cb;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    text-decoration: none;
+}
+
+.btn-danger:hover {
+    background-color: #f5c6cb;
+    color: #c0392b;
+}
+/* Notes textarea — white background */
+.project-notes {
+    width: 100%;
+    height: 110px;
+    padding: 14px;
+    border: 1px solid #BC8A5F;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    resize: none;
+    background-color: #ffffff;
+    outline: none;
+    font-family: Arial, sans-serif;
+    color: #432818;
+}
+
+.project-notes:focus {
+    border-color: #A44A3F;
+    background-color: #ffffff;
+}

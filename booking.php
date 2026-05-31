@@ -5,17 +5,22 @@ session_start();
 include 'config.php';
 include 'lang.php';
 
+// Authenticate the session safely
+$user_id = $_SESSION['user_id'] ?? null;
+
 // Check that a service was selected via the URL
 if (!isset($_GET['service_id'])) {
     die("No service selected. Please go back and choose a service.");
 }
 
 $service_id = intval($_GET['service_id']);
-$user_id    = $_SESSION['user_id'];
 
-// Fetch the service from the database
-$sql     = "SELECT * FROM services WHERE service_id = $service_id";
-$result  = mysqli_query($conn, $sql);
+// Fetch the service from the database using a Prepared Statement
+$sql = "SELECT * FROM services WHERE service_id = ?";
+$stmt = mysqli_prepare($conn, $sql);
+mysqli_stmt_bind_param($stmt, "i", $service_id);
+mysqli_stmt_execute($stmt);
+$result = mysqli_stmt_get_result($stmt);
 $service = mysqli_fetch_assoc($result);
 
 if (!$service) {
@@ -26,17 +31,26 @@ $error = "";
 
 // Handle form submission
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
-    $date    = mysqli_real_escape_string($conn, $_POST['date']);
-    $time    = mysqli_real_escape_string($conn, $_POST['time']);
-    $user_id = 1;
+    // Force a login check upon submitting the form
+    if (!$user_id) {
+        header("Location: login.php?msg=Please log in to confirm your booking");
+        exit();
+    }
+
+    $date  = $_POST['date'] ?? '';
+    $time  = $_POST['time'] ?? '';
+    // If notes are empty, we store null so the database handles it cleanly
+    $notes = !empty($_POST['notes']) ? $_POST['notes'] : null; 
 
     if (empty($date) || empty($time)) {
         $error = "Please select both a date and a time slot.";
     } else {
-        $insert = "INSERT INTO bookings (date, time, user_id, service_id) 
-                   VALUES ('$date', '$time', $user_id, $service_id)";
+        // Updated query including the optional notes column
+        $insert = "INSERT INTO bookings (date, time, user_id, service_id, status, notes) VALUES (?, ?, ?, ?, 'pending', ?)";
+        $insert_stmt = mysqli_prepare($conn, $insert);
+        mysqli_stmt_bind_param($insert_stmt, "ssiis", $date, $time, $user_id, $service_id, $notes);
 
-        if (mysqli_query($conn, $insert)) {
+        if (mysqli_stmt_execute($insert_stmt)) {
             // Redirect to payment page after booking is saved
             header("Location: payment.php?service_id=" . $service_id);
             exit();
@@ -141,13 +155,15 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
             </div>
 
-            <!-- PROJECT DETAILS -->
-            <h4 class="section-title" style="margin-top:28px;"><?php echo $lang['project_details']; ?></h4>
-            <textarea
-                class="project-notes"
-                placeholder="Describe your needs, specific requirements, or any concerns..."
-                name="notes"
-            ></textarea>
+            <!-- Notes -->
+            <h4 class="section-title" style="margin-top:28px;">   
+            Extra Notes <span style="color:#7a6652; font-size:0.82rem; font-weight:normal;">(Optional)</span>
+        </h4>
+        <textarea
+        class="project-notes"
+        placeholder="Any extra notes or special requirements for the provider..."
+        name="notes"
+        ></textarea>
 
             <!-- Hidden submit triggered by sidebar button -->
             <button type="submit" id="submitBtn" style="display:none;"></button>
@@ -171,10 +187,10 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         </div>
 
         <div class="payment-method">
-        <span>&#128274; Secured by PayFast</span>
-    </div>
+            <i class="fa fa-lock" style="color:#A44A3F;"></i>    
+            <span>Secured by PayFast</span>
+        </div>
 
-    <!-- Replace the button with this: -->
 
     <?php if (isset($_SESSION['user_id'])): ?>
     
@@ -184,15 +200,15 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         </button>
         <?php else: ?>
             <a href="login.php?msg=Please log in to confirm your booking"
-            class="btn-auth"><i class="fa fa-plus"></i>
-            Login to Confirm &#8594;
+            class="btn-auth">
+            Confirm &#8594;
         </a>
         <?php endif; ?>
 
         <a href="services.php" class="cancel-link">Cancel</a>
 
         <div class="purchase-protection">
-            <span class="protect-icon">✓</span>
+            <i class="fa fa-check-circle protect-icon"></i>
             <p>Purchase Protection: 100% Refund if the service is not delivered as described.</p>
         </div>
     </div>

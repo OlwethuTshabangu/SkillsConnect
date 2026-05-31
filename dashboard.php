@@ -139,22 +139,28 @@ $total_spent  = $spent_row['total_spent'] ?? 0;
         <!-- GREETING -->
         <div class="dash-greeting">
             <div>
+                <?php
+                $hour = date('H');
+                if ($hour >= 5 && $hour < 12) {
+                    $greeting = $lang['good_morning'];
+                } elseif ($hour >= 12 && $hour < 17) {
+                    $greeting = $lang['good_afternoon'];
+                } elseif ($hour >= 17 && $hour < 21) {
+                    $greeting = $lang['good_evening'];
+                }else {
+                    $greeting = $lang['good_night'];
+                }
+                ?>
                 <h2>
-                    <?php echo $lang['good_morning']; ?>,
-                    <?php echo htmlspecialchars($user_name); ?>.
-                </h2>
+                <?php echo $greeting; ?>, 
+                <?php echo htmlspecialchars($user_name) . "!"; ?>
+            </h2>
                 <p class="muted">
                     You have <?php echo $total_bookings; ?>
                     <?php echo $lang['bookings_today']; ?>
                 </p>
             </div>
             
-            <div style="background:#fff; padding:10px; margin-bottom:10px; border:1px solid #ccc; font-size:0.8rem;">
-            <strong>DEBUG:</strong> 
-            Logged in as user_id: <?php echo $user_id; ?> | 
-            Total bookings found: <?php echo mysqli_num_rows($bookings_result); ?>
-
-        </div>
             <div class="dash-actions">
                 <a href="#" class="btn-analytics">
                     <?php echo $lang['view_analytics']; ?>

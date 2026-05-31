@@ -121,6 +121,9 @@ $translations = [
 
         // Dashboard
         'good_morning'   => 'Good morning',
+        'good_afternoon' => 'Good afternoon',
+        'good_evening'   => 'Good evening',
+        'good_night'     => 'Good night',
         'bookings_today' => 'booking(s) on this account.',
         'view_analytics' => 'View Analytics',
         'overview'       => 'Overview',
@@ -467,7 +470,7 @@ $translations = [
         'view_analytics' => 'Bona Tlhahlobo',
         'overview'       => 'Kakaretso',
         'my_bookings'    => 'Dipukelelo tsa Ka',
-        'my_services'    => 'Ditshebeletso tsa Ka',
+        'my_services'     => 'Tshebeletso ya Ka',
         'add_service'    => 'Eketsa Tshebeletso',
         'settings'       => 'Dipeakanyo',
         'sign_out'       => 'Tswa',

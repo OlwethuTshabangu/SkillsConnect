@@ -17,13 +17,13 @@ if (isset($_GET['delete'])) {
 }
 
 // Get stats
-$total_services  = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as t FROM services"))['t'];
-$total_bookings  = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as t FROM bookings"))['t'];
+$total_services = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as t FROM services"))['t'];
+$total_bookings = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as t FROM bookings"))['t'];
 
 // Fetch all services with provider
-$sql    = "SELECT s.*, u.name as provider_name 
-           FROM services s 
-           JOIN users u ON s.user_id = u.user_id 
+$sql    = "SELECT s.*, u.name as provider_name
+           FROM services s
+           JOIN users u ON s.user_id = u.user_id
            ORDER BY s.service_id";
 $result = mysqli_query($conn, $sql);
 ?>
@@ -35,6 +35,7 @@ $result = mysqli_query($conn, $sql);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manage Services - SkillsConnect Admin</title>
     <link rel="stylesheet" href="admin_style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
 
@@ -42,34 +43,32 @@ $result = mysqli_query($conn, $sql);
 
     <!-- SIDEBAR -->
     <aside class="admin-sidebar">
-
         <div class="admin-logo">
-            <div class="admin-logo-icon">✕</div>
+            <div class="admin-logo-icon">SC</div>
             <div class="admin-logo-text">
                 <h4>Admin Console</h4>
                 <p>Management Suite</p>
             </div>
         </div>
 
-<nav class="admin-nav">
-    <a href="admin_dashboard.php" class="admin-link active">
-        <i class="fa fa-chart-pie admin-icon"></i> Overview
-    </a>
-    <a href="manage_users.php" class="admin-link">
-        <i class="fa fa-users admin-icon"></i> Manage Users
-    </a>
-    <a href="manage_services.php" class="admin-link">
-        <i class="fa fa-wrench admin-icon"></i> Manage Services
-    </a>
-    <a href="role_management.php" class="admin-link">
-        <i class="fa fa-lock admin-icon"></i> Role Management
-    </a>
-</nav>
+        <nav class="admin-nav">
+            <a href="admin_dashboard.php" class="admin-link">
+                <i class="fa fa-chart-pie admin-icon"></i> Overview
+            </a>
+            <a href="manage_users.php" class="admin-link">
+                <i class="fa fa-users admin-icon"></i> Manage Users
+            </a>
+            <a href="manage_services.php" class="admin-link active">
+                <i class="fa fa-wrench admin-icon"></i> Manage Services
+            </a>
+            <a href="role_management.php" class="admin-link">
+                <i class="fa fa-lock admin-icon"></i> Role Management
+            </a>
+        </nav>
 
-<a href="../logout.php" class="admin-link logout">
-    <i class="fa fa-sign-out-alt admin-icon"></i> Logout
-</a>
-
+        <a href="../logout.php" class="admin-link logout">
+            <i class="fa fa-sign-out-alt admin-icon"></i> Logout
+        </a>
     </aside>
 
     <!-- MAIN -->
@@ -80,18 +79,18 @@ $result = mysqli_query($conn, $sql);
             <div class="admin-topbar-left">
                 <span class="admin-topbar-title">SkillsConnect Admin</span>
                 <div class="admin-search">
-                    <i class="fa fa-search search-icon"></i>
-                    <input type="text" placeholder="Search services, sellers, or categories...">
+                    <i class="fa fa-search"></i>
+                    <input type="text" placeholder="Search services...">
                 </div>
             </div>
             <div class="admin-topbar-right">
                 <i class="fa fa-bell admin-topbar-icon"></i>
-                <i class="fa fa-cog dash-icon"></i> <?php echo $lang['settings']; ?>
-
+                <i class="fa fa-cog admin-topbar-icon"></i>
                 <div class="admin-user-badge">
-                    <span style="font-size:0.75rem; color:#888;">SYSTEM</span>
-                    <div class="admin-avatar">A</div>
-                    <span>ADMINISTRATOR</span>
+                    <div class="admin-avatar">
+                        <?php echo strtoupper(substr($_SESSION['name'], 0, 1)); ?>
+                    </div>
+                    <?php echo htmlspecialchars($_SESSION['name']); ?>
                 </div>
             </div>
         </div>
@@ -99,15 +98,18 @@ $result = mysqli_query($conn, $sql);
         <!-- CONTENT -->
         <div class="admin-content">
 
-            <!-- PAGE HEADER -->
             <div class="admin-page-header">
                 <div>
                     <h1>Manage Services</h1>
-                    <p>Enables the administrator to monitor, approve, and remove services listed on the platform.</p>
+                    <p>Monitor, approve and remove services listed on the platform.</p>
                 </div>
                 <div style="display:flex; gap:10px;">
-                    <button class="btn-admin-outline"><i class="fa fa-filter"></i> Filter</button>
-                    <a href="../add_service.php" class="btn-admin-green">+ Feature Service</a>
+                    <button class="btn-admin-outline">
+                        <i class="fa fa-filter"></i> Filter
+                    </button>
+                    <a href="../add_service.php" class="btn-admin-green">
+                        <i class="fa fa-plus"></i> Feature Service
+                    </a>
                 </div>
             </div>
 
@@ -139,7 +141,6 @@ $result = mysqli_query($conn, $sql);
 
                         $title_lower = strtolower($row['title']);
 
-                        // Match image to service
                         if (strpos($title_lower, 'math') !== false || strpos($title_lower, 'tutor') !== false) {
                             $img    = "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=400";
                             $rating = "5.0";
@@ -163,7 +164,6 @@ $result = mysqli_query($conn, $sql);
                             $rating = "4.5";
                         }
 
-                        // Provider initials
                         $parts    = explode(' ', $row['provider_name']);
                         $initials = strtoupper(substr($parts[0], 0, 1));
                         if (isset($parts[1])) {
@@ -176,17 +176,17 @@ $result = mysqli_query($conn, $sql);
                             <div class='admin-service-card-body'>
                                 <h4>" . htmlspecialchars($row['title']) . "</h4>
                                 <p>" . htmlspecialchars($row['description']) . "</p>
-
                                 <div class='admin-service-provider'>
                                     <div class='admin-service-provider-avatar'>$initials</div>
                                     <span>" . htmlspecialchars($row['provider_name']) . "</span>
-                                    <span class='admin-service-rating'>★ $rating</span>
+                                    <span class='admin-service-rating'>
+                                        <i class='fa fa-star' style='color:#f0a500;'></i> $rating
+                                    </span>
                                 </div>
-
                                 <a href='manage_services.php?delete=" . $row['service_id'] . "'
                                    class='btn-danger'
                                    onclick=\"return confirm('Delete this service?')\">
-                                    <i class="fa fa-trash"></i> Delete
+                                    <i class='fa fa-trash'></i> Delete
                                 </a>
                             </div>
                         </div>";
@@ -197,7 +197,6 @@ $result = mysqli_query($conn, $sql);
 
         </div>
 
-        <!-- FOOTER -->
         <footer class="admin-footer">
             <p>&copy; <?php echo date('Y'); ?> SkillsConnect All Rights Reserved</p>
         </footer>

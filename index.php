@@ -81,28 +81,29 @@ include 'lang.php';
         <a href="services.php" class="view-all">View All Categories →</a>
     </div>
 
-    <div class="categories-grid">
-        <div class="category-card cat-small">
-            <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=400" alt="Tutoring">
-            <span>Tutoring</span>
-        </div>
-        <div class="category-card cat-wide">
-            <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600" alt="Coding">
-            <span>Coding</span>
-        </div>
-        <div class="category-card cat-small">
-            <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=400" alt="Cleaning">
-            <span>Cleaning</span>
-        </div>
-        <div class="category-card cat-small">
-            <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=400" alt="Gardening">
-            <span>Gardening</span>
-        </div>
-        <div class="category-card cat-small">
-            <img src="https://images.unsplash.com/photo-1582552938357-32b906df40cb?w=400" alt="Sewing">
-            <span>Sewing</span>
-        </div>
-    </div>
+   
+<div class="categories-grid">
+    <a href="services.php" class="category-card cat-small">
+        <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=400" alt="Tutoring">
+        <span><?php echo $lang['tutoring']; ?></span>
+    </a>
+    <a href="services.php" class="category-card cat-wide">
+        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600" alt="Coding">
+        <span><?php echo $lang['coding']; ?></span>
+    </a>
+    <a href="services.php" class="category-card cat-small">
+        <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=400" alt="Cleaning">
+        <span><?php echo $lang['cleaning']; ?></span>
+    </a>
+    <a href="services.php" class="category-card cat-small">
+        <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=400" alt="Gardening">
+        <span><?php echo $lang['gardening']; ?></span>
+    </a>
+    <a href="services.php" class="category-card cat-small">
+        <img src="https://images.unsplash.com/photo-1582552938357-32b906df40cb?w=400" alt="Sewing">
+        <span><?php echo $lang['sewing']; ?></span>
+    </a>
+</div>
 </section>
 
 <!-- FEATURED SERVICES -->
