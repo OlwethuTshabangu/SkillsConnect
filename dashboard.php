@@ -140,7 +140,7 @@ $total_spent  = $spent_row['total_spent'] ?? 0;
         <div class="dash-greeting">
             <div>
                 <?php
-                $hour = date('H');
+                $hour = (int)date('H');
                 if ($hour >= 5 && $hour < 12) {
                     $greeting = $lang['good_morning'];
                 } elseif ($hour >= 12 && $hour < 17) {

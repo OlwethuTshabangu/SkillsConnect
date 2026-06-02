@@ -238,6 +238,9 @@ $translations = [
 
         // Dashboard
         'good_morning'   => 'Sawubona',
+        'good_afternoon' => 'Sawubona Ntambama',
+        'good_evening'   => 'Sawubona Kusihlwa',
+        'good_night'     => 'Lala Kahle',
         'bookings_today' => 'ukubhuka/s kule-akhawunti.',
         'view_analytics' => 'Bona Ukuhlaziywa',
         'overview'       => 'Ukubuka Konke',
@@ -352,6 +355,9 @@ $translations = [
 
         // Dashboard
         'good_morning'   => 'Goeie more',
+        'good_afternoon' => 'Goeie middag',
+        'good_evening'   => 'Goeie naand',
+        'good_night'     => 'Goeie nag',
         'bookings_today' => 'bespreking(s) op hierdie rekening.',
         'view_analytics' => 'Sien Analise',
         'overview'       => 'Oorsig',
@@ -466,6 +472,9 @@ $translations = [
 
         // Dashboard
         'good_morning'   => 'Dumela',
+        'good_afternoon' => 'Dumela motsheare',
+        'good_evening'   => 'Dumela mantsboya',
+        'good_night'     => 'Robala hantle',
         'bookings_today' => 'pukelelo/s ho ena akhaonto.',
         'view_analytics' => 'Bona Tlhahlobo',
         'overview'       => 'Kakaretso',

@@ -66,8 +66,7 @@ include 'lang.php';
     </div>
 
     <div class="hero-image">
-        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=500" 
-             alt="Skills Exchange">
+        <img src="img/community.jpg" alt="Community"> 
     </div>
 </section>
 
@@ -84,23 +83,23 @@ include 'lang.php';
    
 <div class="categories-grid">
     <a href="services.php" class="category-card cat-small">
-        <img src="https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=400" alt="Tutoring">
+        <img src="img/tutoring.jpg" alt="Tutoring">
         <span><?php echo $lang['tutoring']; ?></span>
     </a>
     <a href="services.php" class="category-card cat-wide">
-        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600" alt="Coding">
+        <img src="img/coding.jpg" alt="Coding">
         <span><?php echo $lang['coding']; ?></span>
     </a>
     <a href="services.php" class="category-card cat-small">
-        <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=400" alt="Cleaning">
+        <img src="img/cleaning.jpg" alt="Cleaning">
         <span><?php echo $lang['cleaning']; ?></span>
     </a>
     <a href="services.php" class="category-card cat-small">
-        <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=400" alt="Gardening">
+        <img src="img/gardening.jpg" alt="Gardening">
         <span><?php echo $lang['gardening']; ?></span>
     </a>
     <a href="services.php" class="category-card cat-small">
-        <img src="https://images.unsplash.com/photo-1582552938357-32b906df40cb?w=400" alt="Sewing">
+        <img src="img/sewing.jpg" alt="Sewing">
         <span><?php echo $lang['sewing']; ?></span>
     </a>
 </div>
@@ -128,20 +127,24 @@ include 'lang.php';
 
                 // Match image to service type
                 $title_lower = strtolower($row['title']);
-
                 if (strpos($title_lower, 'math') !== false || strpos($title_lower, 'tutor') !== false) {
-                    $img = "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=400";
+                $img = "img/math_tutor.jpg";
                 } elseif (strpos($title_lower, 'web') !== false || strpos($title_lower, 'coding') !== false) {
-                    $img = "https://images.unsplash.com/photo-1547658719-da2b51169166?w=400";
-                } elseif (strpos($title_lower, 'garden') !== false || strpos($title_lower, 'clean') !== false) {
-                    $img = "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=400";
+                $img = "img/web_dev.jpg";
+                } elseif (strpos($title_lower, 'garden') !== false) {
+                $img = "img/gardening.jpg";
+                } elseif (strpos($title_lower, 'clean') !== false) {
+                $img = "img/cleaning.jpg";
                 } elseif (strpos($title_lower, 'hair') !== false || strpos($title_lower, 'braid') !== false) {
-                    $img = "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=400";
+                $img = "img/braiding.jpg";
                 } elseif (strpos($title_lower, 'sew') !== false) {
-                    $img = "https://images.unsplash.com/photo-1582552938357-32b906df40cb?w=400";
+                $img = "img/sewing.jpg";
+                } elseif (strpos($title_lower, 'design') !== false) {
+                $img = "img/graphic_design.jpg";
                 } else {
-                    $img = "https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=400";
+                $img = "img/community.jpg"; 
                 }
+
 
                 // First card gets TOP RATED badge
                 $badge = ($i === 0) ? "<span class='top-badge'>TOP RATED</span>" : "";
@@ -155,7 +158,8 @@ include 'lang.php';
                     <div class='service-card-body'>
                         <div class='card-title-row'>
                             <h4>" . htmlspecialchars($row['title']) . "</h4>
-                            <span class='card-rating'>★ 5.0</span>
+                            <span class='card-rating'>5.0</span>
+
                         </div>
                         <p class='card-provider'>by " . htmlspecialchars($row['provider_name']) . "</p>
                         <p class='card-desc'>" . htmlspecialchars($row['description']) . "</p>

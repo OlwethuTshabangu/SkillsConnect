@@ -142,25 +142,28 @@ $result = mysqli_query($conn, $sql);
                         $title_lower = strtolower($row['title']);
 
                         if (strpos($title_lower, 'math') !== false || strpos($title_lower, 'tutor') !== false) {
-                            $img    = "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=400";
+                            $img    = "../img/math_tutor.jpg";
                             $rating = "5.0";
                         } elseif (strpos($title_lower, 'garden') !== false) {
-                            $img    = "https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=400";
+                            $img    = "../img/gardening.jpg";
                             $rating = "4.6";
                         } elseif (strpos($title_lower, 'web') !== false) {
-                            $img    = "https://images.unsplash.com/photo-1547658719-da2b51169166?w=400";
+                            $img    = "../img/web_dev.jpg";
                             $rating = "4.9";
                         } elseif (strpos($title_lower, 'house') !== false || strpos($title_lower, 'clean') !== false) {
-                            $img    = "https://images.unsplash.com/photo-1585771724684-38269d6639fd?w=400";
+                            $img    = "../img/cleaning.jpg";
                             $rating = "4.9";
                         } elseif (strpos($title_lower, 'hair') !== false) {
-                            $img    = "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?w=400";
+                            $img    = "../img/braiding.jpg";
                             $rating = "4.7";
+                        }elseif (strpos($title_lower, 'sew') !== false) {
+                            $img    = "../img/sewing.jpg";
+                            $rating = "4.8";
                         } elseif (strpos($title_lower, 'graphic') !== false) {
-                            $img    = "https://images.unsplash.com/photo-1611532736597-de2d4265fba3?w=400";
+                            $img    = "../img/graphic_design.jpg";
                             $rating = "5.0";
                         } else {
-                            $img    = "https://images.unsplash.com/photo-1497366216548-37526070297c?w=400";
+                            $img    = "../img/community.jpg";
                             $rating = "4.5";
                         }
 

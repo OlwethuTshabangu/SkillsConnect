@@ -23,8 +23,9 @@ $merchant_id  = "10048345";
 $merchant_key = "vm44xe3no629h";
 $amount       = number_format($service['price'], 2, '.', '');
 $item_name    = htmlspecialchars($service['title']);
-$return_url   = "http://localhost/skillconnect/payment_success.php";
-$cancel_url   = "http://localhost/skillconnect/services.php";
+$return_url = "https://skillsconnect.infinityfreeapp.com/payment_success.php";
+$cancel_url = "https://skillsconnect.infinityfreeapp.com/services.php";
+
 ?>
 
 <!DOCTYPE html>
