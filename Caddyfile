@@ -1,6 +1,1 @@
-:80 {
-    root * /app
-    php_fastcgi localhost:9000
-    file_server
-    encode gzip
-}
+:80 
