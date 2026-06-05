@@ -1,6 +1,6 @@
 <?php
-$host = "mysql.railway.internal";
-$port = "3306";
+$host = "acela.proxy.rlwy.net";
+$port = "17754";
 $user = "root";
 $password = "lqRihFHrugLqwfsHKPSrQwWoLhkxFkow";
 $database = "railway";
