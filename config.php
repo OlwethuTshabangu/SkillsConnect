@@ -1,10 +1,11 @@
 <?php
-$conn = mysqli_connect(
-    "sql312.infinityfree.com",   
-    "if0_42069145",              
-    "vVe1h3FsA5D",               
-    "if0_42069145_skillsconnect" 
-);
+$host = "mysql.railway.internal";
+$port = "3306";
+$user = "root";
+$password = "lqRihFHrugLqwfsHKPSrQwWoLhkxFkow";
+$database = "railway";
+
+$conn = mysqli_connect($host, $user, $password, $database, $port);
 
 if (!$conn) {
     die("Connection failed: " . mysqli_connect_error());
