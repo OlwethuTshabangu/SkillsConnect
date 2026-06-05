@@ -161,7 +161,18 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
 <!-- FOOTER -->
 <footer class="footer">
-    <p>&copy; <?php echo date('Y'); ?> SkillsConnect All Rights Reserved</p>
+    <div class="footer-content">
+        <div class="footer-brand">
+            <span class="footer-logo">SkillsConnect</span>
+            <p>&copy; <?php echo date('Y'); ?> SkillsConnect. Crafted with heritage and care. All Rights Reserved.</p>
+        </div>
+        <div class="footer-links">
+            <a href="about.php">About Us</a>
+            <a href="terms.php">Terms of Service</a>
+            <a href="privacy.php">Privacy Policy</a>
+            <a href="contact.php">Contact Support</a>
+        </div>
+    </div>
 </footer>
 
 <script src="script.js"></script>

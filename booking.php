@@ -39,8 +39,9 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
     $date  = $_POST['date'] ?? '';
     $time  = $_POST['time'] ?? '';
-    // If notes are empty, we store null so the database handles it cleanly
-    $notes = !empty($_POST['notes']) ? $_POST['notes'] : null; 
+    // If notes are empty, store empty string instead of NULL
+    $notes = !empty($_POST['notes']) ? $_POST['notes'] : '';
+
 
     if (empty($date) || empty($time)) {
         $error = "Please select both a date and a time slot.";
@@ -103,11 +104,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
         <!-- SERVICE SUMMARY BOX -->
         <div class="booking-service-box">
-            <img
-                src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=200"
-                alt="Service"
-                class="booking-service-img"
+            <img 
+            src="img/<?php echo htmlspecialchars($service['image'] ?? 'default.jpg'); ?>" 
+            alt="<?php echo htmlspecialchars($service['title'] ?? 'Service'); ?>" 
+            class="booking-service-img"
             >
+
             <div class="booking-service-info">
                 <h4><?php echo htmlspecialchars($service['title']); ?></h4>
                 <p><?php echo htmlspecialchars($service['description']); ?></p>
@@ -217,7 +219,18 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
 
 <!-- FOOTER -->
 <footer class="footer">
-    <p>&copy; <?php echo date('Y'); ?> SkillsConnect All Rights Reserved</p>
+    <div class="footer-content">
+        <div class="footer-brand">
+            <span class="footer-logo">SkillsConnect</span>
+            <p>&copy; <?php echo date('Y'); ?> SkillsConnect. Crafted with heritage and care. All Rights Reserved.</p>
+        </div>
+        <div class="footer-links">
+            <a href="about.php">About Us</a>
+            <a href="terms.php">Terms of Service</a>
+            <a href="privacy.php">Privacy Policy</a>
+            <a href="contact.php">Contact Support</a>
+        </div>
+    </div>
 </footer>
 
 <script src="script.js"></script>

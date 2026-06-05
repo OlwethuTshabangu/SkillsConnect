@@ -123,8 +123,20 @@ $total_bookings = mysqli_fetch_assoc(mysqli_query($conn, "SELECT COUNT(*) as tot
         </div>
 
         <footer class="admin-footer">
-            <p>&copy; <?php echo date('Y'); ?> SkillsConnect All Rights Reserved</p>
-        </footer>
+        <div class="footer-content">
+        <div class="footer-brand">
+            <span class="footer-logo">SkillsConnect</span>
+            <p>&copy; <?php echo date('Y'); ?> SkillsConnect. Crafted with heritage and care. All Rights Reserved.</p>
+        </div>
+        <div class="footer-links">
+            <a href="../about.php">About Us</a>
+            <a href="../terms.php">Terms of Service</a>
+            <a href="../privacy.php">Privacy Policy</a>
+            <a href="../contact.php">Contact Support</a>
+        </div>
+    </div>
+</footer>
+
 
     </div>
 </div>
