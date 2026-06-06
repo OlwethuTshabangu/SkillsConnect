@@ -1,11 +1,10 @@
 <?php
-$host = "acela.proxy.rlwy.net";
-$port = "17754";
-$user = "root";
-$password = "lqRihFHrugLqwfsHKPSrQwWoLhkxFkow";
-$database = "railway";
-
-$conn = mysqli_connect($host, $user, $password, $database, $port);
+$conn = mysqli_connect(
+    "localhost",   
+    "root",              
+    "",               
+    "skillconnect" 
+);
 
 if (!$conn) {
     die("Connection failed: " . mysqli_connect_error());
